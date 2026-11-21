@@ -6,10 +6,6 @@
 //
 
 import SwiftUI
-//import FirebaseCore
-//import FirebaseFirestore
-//import FirebaseAuth
-
 
 
 struct LoginView: View {
@@ -19,11 +15,7 @@ struct LoginView: View {
     @State var confPassword : String = ""
     @State var isCreatingAccount : Bool = false
     @EnvironmentObject var authvm : AuthViewModel
-    
-//    init () {
-//        self.authvm.errMsg = ""
-//    }
-    
+
     var body: some View {
         VStack(spacing: 16) {
             Text(isCreatingAccount ? "Create Account" : "Welcome Back!")
@@ -40,6 +32,9 @@ struct LoginView: View {
             .onChange(of: isCreatingAccount) {
                 confPassword = ""
                 authvm.errMsg = ""
+                email = ""
+                password = ""
+                confPassword = ""
             }
             
             

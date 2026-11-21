@@ -14,6 +14,7 @@ class AuthViewModel : ObservableObject {
 //    handles ingestion of credentials
 //    sends credentials to firebase
 //    manages user session
+    
     @Published var isLoggedIn : Bool = false
     @Published var errMsg : String = ""
     
