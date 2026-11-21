@@ -20,11 +20,17 @@ struct LoginView: View {
     @State var isCreatingAccount : Bool = false
     @EnvironmentObject var authvm : AuthViewModel
     
+//    init () {
+//        self.authvm.errMsg = ""
+//    }
+    
     var body: some View {
         VStack(spacing: 16) {
             Text(isCreatingAccount ? "Create Account" : "Welcome Back!")
                 .font(.largeTitle)
-//                .fontWeight(.bold)
+                .task {
+                        authvm.errMsg = ""
+                }
             
             Picker("Mode", selection: $isCreatingAccount) {
                 Text("Log In").tag(false)
@@ -39,9 +45,21 @@ struct LoginView: View {
             
             TextField("Enter email", text: $email)
                 .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .onSubmit {
+                    Task {
+                        authvm.loginUser(email: email, password: password)
+                    }
+                }
             
            SecureField("Enter password", text: $password)
                 .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .onSubmit {
+                    Task {
+                        authvm.loginUser(email: email, password: password)
+                    }
+                }
             
             if isCreatingAccount {
                 SecureField("Confirm password", text: $confPassword)

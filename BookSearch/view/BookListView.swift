@@ -10,23 +10,37 @@ import SwiftUI
 struct BookListView: View {
     
     @State var searchTerm : String = ""
+    @State private var hasSearched : Bool = false
     @EnvironmentObject var books : BooksViewModel
     @EnvironmentObject var authvm : AuthViewModel
     
     var body: some View {
+        Text("Search")
+            .font(.title2)
+            .fontWeight(.bold)
+        
         NavigationStack {
             VStack {
                 TextField("Search books or authors", text: $searchTerm)
                     .textFieldStyle(.roundedBorder)
+                    .onSubmit {
+                        Task {
+                            await books.fetchBooks(searchTerm: searchTerm)
+                            hasSearched = true
+                        }
+                    }
                 
                 Button("Search") {
                     Task {
                         await books.fetchBooks(searchTerm: searchTerm)
+                        hasSearched = true
                     }
                 }
                 .disabled(searchTerm.trimmingCharacters(in: .whitespaces).isEmpty)
+                .buttonStyle(.borderedProminent)
             }
             .padding()
+
             
             
             if books.isLoading {
@@ -35,35 +49,41 @@ struct BookListView: View {
                 Text(error)
                     .foregroundStyle(.red)
                     .padding()
-            } else {
-                List {
-                    Section("Matching Titles") {
-                        ForEach(books.titleResults) { book in
-                            NavigationLink {
-                                BookDetailView(book : book)
-                            } label: {
-                                BookCardView(book : book)
-                            }
-                        }
-                    }
-                    
-                    Section("Matching Authors") {
-                        ForEach(books.authorResults) { book in
-                            NavigationLink {
-                                BookDetailView(book : book)
-                            } label: {
-                                BookCardView(book : book)
-                            }
-                        }
-                    }
-                    
-                }
-                .listStyle(.insetGrouped)
             }
+                
+                if hasSearched {
+                    List {
+                        Section("Matching Titles") {
+                            ForEach(books.titleResults) { book in
+                                NavigationLink {
+                                    BookDetailView(book : book)
+                                } label: {
+                                    BookCardView(book : book)
+                                }
+                            }
+                        }
+                        
+                        Section("Matching Authors") {
+                            ForEach(books.authorResults) { book in
+                                NavigationLink {
+                                    BookDetailView(book : book)
+                                } label: {
+                                    BookCardView(book : book)
+                                }
+                            }
+                        }
+                        
+                    }
+                    .listStyle(.insetGrouped)
+                }
+            
             Spacer()
             Button("Log out") {
                 authvm.logout()
             }
+            .buttonStyle(.borderedProminent)
+            .frame(maxWidth: .infinity)
+
         }
         .navigationTitle("Book Search")
     }
