@@ -1,0 +1,24 @@
+//
+//  QuoteEntry.swift
+//  BookSearch
+//
+//  Created by rahul v on 11/27/26.
+//
+
+import Foundation
+
+struct QuoteEntry : Codable, Identifiable {
+    let id : UUID
+    let text : String
+    let title : String
+    let author : String
+    let createdAt : Date
+    
+    init(id: UUID, text: String, title: String, author: String, createdAt: Date =  Date()) {
+        self.id = id
+        self.text = text
+        self.title = title
+        self.author = author
+        self.createdAt = createdAt
+    }
+}
