@@ -39,6 +39,7 @@ struct BookListView: View {
                 .disabled(searchTerm.trimmingCharacters(in: .whitespaces).isEmpty)
                 .buttonStyle(.borderedProminent)
                 
+                Divider()
                 NavigationLink("Scan Quotes") {
                     ScanView()
                 }
