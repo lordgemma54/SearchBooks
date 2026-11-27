@@ -6,12 +6,167 @@
 //
 
 import SwiftUI
+import PhotosUI
 
 struct ScanView: View {
+    
+    @StateObject private var viewModel = QuoteViewModel()
+    @State private var selectedPhoto : PhotosPickerItem?
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            Group {
+//                Text("Quote Scanner")
+//                    .font(.title)
+//                    .fontWeight(.bold)
+                
+                if viewModel.isLoading {
+                    ProgressView()
+                } else {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 10) {
+                            headerSection
+                            editorSection
+                            actionSection
+                            entriesSection
+                        }
+                        .padding(16)
+                    }
+                }
+            }
+//            .navigationTitle("Quote Scanner")
+//            .frame(maxWidth: .infinity)
+            .task {
+                viewModel.loadEntries()
+            }
+            .alert(
+                "Quote Scanner",
+                isPresented: Binding(
+                    get: { viewModel.errMsg != nil},
+                    set: {if !$0 {viewModel.errMsg = nil }}
+                )
+            ) {
+                Button ("OK", role: .cancel) {
+                    viewModel.errMsg = nil
+                }
+            } message: {
+                Text(viewModel.errMsg ?? "")
+            }
+            .onChange(of: selectedPhoto) {_, newItem in
+                guard let newItem else { return }
+                
+                Task {
+                    await loadImageFromPhoto(newItem)
+                    selectedPhoto = nil
+                }
+                
+            }
+        }
     }
+    
+    private var headerSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Enter or select a quote")
+                .font(.title)
+                .fontWeight(.bold)
+                .frame(maxWidth: .infinity)
+        }
+    }
+    
+    
+    private var editorSection: some View {
+        TextEditor(text: $viewModel.draftText)
+            .frame(minHeight: 170)
+            .padding(8)
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color(.separator), lineWidth: 1)
+            )
+            .overlay(alignment: .topLeading) {
+                if viewModel.draftText.isEmpty {
+                    Text("Enter a quote here or select an image to scan")
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 14)
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+    
+    
+    private var actionSection: some View {
+        VStack(spacing: 12) {
+            if viewModel.isScanning {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+            }
+            
+            PhotosPicker(
+                selection: $selectedPhoto,
+                matching: .images,
+                photoLibrary: .shared()
+            ) {
+                Label("Gallery", systemImage: "photo.on.rectangle")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .disabled(viewModel.isScanning)
+            
+            Button {
+                viewModel.addEntry()
+            } label: {
+                Label("Save Entry", systemImage: "square.and.arrow.down")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(viewModel.isScanning)
+        }
+    }
+    
+    
+    private var entriesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Divider()
+            Text("Saved Quotes")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+            
+            if viewModel.entries.isEmpty {
+                Text("No saved quotes")
+                    .frame(maxWidth: .infinity)
+                    .foregroundStyle(.secondary)
+                    .padding(18)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14)
+                            .fill(Color(.secondarySystemBackground)))
+            } else {
+                ForEach(viewModel.entries) {entry in
+                    QuoteCardView(entry: entry) {
+                        viewModel.deleteEntry(entry)
+                    }
+                }
+            }
+        }
+        
+    }
+    
+    
+    private func loadImageFromPhoto(_ item: PhotosPickerItem) async {
+        do {
+            guard let data = try await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
+                viewModel.errMsg = "Unable to load the selected image"
+                return
+            }
+            await viewModel.recognizeText(from: image)
+        } catch {
+            viewModel.errMsg = "Unable to read the selected iamge"
+        }
+    }
+    
 }
+
+
+//private var
 
 #Preview {
     ScanView()

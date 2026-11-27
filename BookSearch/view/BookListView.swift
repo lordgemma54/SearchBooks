@@ -21,7 +21,7 @@ struct BookListView: View {
         
         NavigationStack {
             VStack {
-                TextField("Search books or authors", text: $searchTerm)
+                TextField("Search by title or author", text: $searchTerm)
                     .textFieldStyle(.roundedBorder)
                     .onSubmit {
                         Task {
@@ -38,6 +38,10 @@ struct BookListView: View {
                 }
                 .disabled(searchTerm.trimmingCharacters(in: .whitespaces).isEmpty)
                 .buttonStyle(.borderedProminent)
+                
+                NavigationLink("Scan Quotes") {
+                    ScanView()
+                }
             }
             .padding()
 

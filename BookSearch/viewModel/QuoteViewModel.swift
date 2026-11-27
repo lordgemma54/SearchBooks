@@ -10,6 +10,7 @@ import PhotosUI
 import SwiftUI
 import Combine
 
+@MainActor
 final class QuoteViewModel : ObservableObject {
     
     @Published var entries : [QuoteEntry] = []
