@@ -90,10 +90,18 @@ struct ScanView: View {
             
 //            ------------ title and author section ------------
             TextField("Title", text: $viewModel.title)
-                .textFieldStyle(.roundedBorder) // add nicer rounded border here
+                .padding(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(Color(.separator), lineWidth: 1)
+                )
             
             TextField("Author", text: $viewModel.author)
-                .textFieldStyle(.roundedBorder)
+                .padding(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(Color(.separator), lineWidth: 1)
+                )
 //            ------------ title and author section ------------
         }
    
