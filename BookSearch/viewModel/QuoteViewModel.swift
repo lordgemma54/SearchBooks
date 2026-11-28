@@ -61,6 +61,8 @@ final class QuoteViewModel : ObservableObject {
     
     func editEntry(_ entry: QuoteEntry) {
         draftText = entry.text
+        title = entry.title ?? ""
+        author = entry.author ?? ""
         entries.removeAll { $0.id == entry.id }
         }
     
