@@ -13,6 +13,7 @@ struct ScanView: View {
     @StateObject private var viewModel = QuoteViewModel()
     @State private var selectedPhoto : PhotosPickerItem?
     
+    
     var body: some View {
         NavigationStack {
             Group {
@@ -75,22 +76,33 @@ struct ScanView: View {
     
     
     private var editorSection: some View {
-        TextEditor(text: $viewModel.draftText)
-            .frame(minHeight: 170)
-            .padding(8)
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color(.separator), lineWidth: 1)
-            )
-            .overlay(alignment: .topLeading) {
-                if viewModel.draftText.isEmpty {
-                    Text("Enter a quote or extract text from an image")
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 14)
-                        .allowsHitTesting(false)
+        VStack {
+            TextEditor(text: $viewModel.draftText)
+                .frame(minHeight: 170)
+                .padding(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(Color(.separator), lineWidth: 1)
+                )
+                .overlay(alignment: .topLeading) {
+                    if viewModel.draftText.isEmpty {
+                        Text("Enter a quote or extract text from an image")
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 14)
+                            .allowsHitTesting(false)
+                    }
                 }
-            }
+            
+//            ------------ title and author section ------------
+            TextField("Title", text: $viewModel.title)
+                .textFieldStyle(.roundedBorder) // add nicer rounded border here
+            
+            TextField("Author", text: $viewModel.author)
+                .textFieldStyle(.roundedBorder)
+//            ------------ title and author section ------------
+        }
+   
     }
     
     

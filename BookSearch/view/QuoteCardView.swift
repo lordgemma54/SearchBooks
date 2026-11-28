@@ -13,6 +13,9 @@ struct QuoteCardView : View {
     let onDelete: () -> Void
     let onEdit: () -> Void
 
+//    var title: String
+//    var author : String
+    
     private var formattedDate: String {
         entry.createdAt.formatted(date: .abbreviated, time: .shortened)
     }
@@ -26,6 +29,26 @@ struct QuoteCardView : View {
             
             Text(entry.text)
                 .font(.body)
+                .fontWeight(.semibold)
+            
+//            ------------ title and author section ------------
+            if let title = entry.title, !title.isEmpty{
+                Text("Title: ")
+                    .font(.subheadline)
+                    .fontWeight(.semibold) +
+                Text(title)
+                    .font(.subheadline)
+            }
+            
+            if let author = entry.author, !author.isEmpty {
+                Text("Author: ")
+                    .font(.subheadline)
+                    .fontWeight(.semibold) +
+                Text(author)
+                    .font(.subheadline)
+            }
+            
+//            ------------ title and author section ------------
             
             HStack {
                 Spacer()

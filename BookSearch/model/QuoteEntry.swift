@@ -10,11 +10,11 @@ import Foundation
 struct QuoteEntry : Codable, Identifiable {
     let id : UUID
     let text : String
-    let title : String
-    let author : String
+    let title : String?
+    let author : String?
     let createdAt : Date
     
-    init(id: UUID, text: String, title: String, author: String, createdAt: Date =  Date()) {
+    init(id: UUID, text: String, title: String? = nil, author: String? = nil, createdAt: Date =  Date()) {
         self.id = id
         self.text = text
         self.title = title

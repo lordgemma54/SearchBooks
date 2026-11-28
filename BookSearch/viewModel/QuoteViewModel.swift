@@ -18,6 +18,8 @@ final class QuoteViewModel : ObservableObject {
     @Published var isLoading : Bool = false
     @Published var isScanning : Bool = false
     @Published var errMsg : String?
+    @Published var title : String = ""
+    @Published var author : String = ""
     
     private let storage = QuoteStorage()
     private let textReader = TextRecognitionService()
@@ -32,14 +34,20 @@ final class QuoteViewModel : ObservableObject {
     func addEntry() {
         let cleanedText = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
         
+        
+        let cleanedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanedAuthor = author.trimmingCharacters(in: .whitespacesAndNewlines)
+        
         guard !cleanedText.isEmpty else {
             errMsg = "Write or scan text before saving"
             return
         }
         
-        let entry = QuoteEntry(id: UUID(), text: cleanedText, title: "", author: "")
+        let entry = QuoteEntry(id: UUID(), text: cleanedText, title: cleanedTitle.isEmpty ? nil : cleanedTitle, author: cleanedAuthor.isEmpty ? nil : cleanedAuthor)
         entries.insert(entry, at: 0)
         draftText = ""
+        title = ""
+        author = ""
         errMsg = nil
         storage.saveEntries(entries)
     }
