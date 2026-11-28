@@ -44,15 +44,18 @@ final class QuoteViewModel : ObservableObject {
         storage.saveEntries(entries)
     }
     
+    
     func deleteEntry(_ entry: QuoteEntry) {
         entries.removeAll { $0.id == entry.id }
         storage.saveEntries(entries)
     }
     
+    
     func editEntry(_ entry: QuoteEntry) {
         draftText = entry.text
         entries.removeAll { $0.id == entry.id }
         }
+    
     
     func recognizeText(from image: UIImage) async {
         isScanning = true

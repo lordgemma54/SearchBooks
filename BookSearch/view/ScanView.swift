@@ -84,7 +84,7 @@ struct ScanView: View {
             )
             .overlay(alignment: .topLeading) {
                 if viewModel.draftText.isEmpty {
-                    Text("Enter a quote here or select an image to scan")
+                    Text("Enter a quote or extract text from an image")
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 14)
@@ -101,25 +101,27 @@ struct ScanView: View {
                     .frame(maxWidth: .infinity)
             }
             
-            PhotosPicker(
-                selection: $selectedPhoto,
-                matching: .images,
-                photoLibrary: .shared()
-            ) {
-                Label("Gallery", systemImage: "photo.on.rectangle")
-                    .frame(maxWidth: .infinity)
+            HStack {
+                PhotosPicker(
+                    selection: $selectedPhoto,
+                    matching: .images,
+                    photoLibrary: .shared()
+                ) {
+                    Label("Gallery", systemImage: "photo.on.rectangle")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .disabled(viewModel.isScanning)
+                
+                Button {
+                    viewModel.addEntry()
+                } label: {
+                    Label("Save Entry", systemImage: "square.and.arrow.down")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(viewModel.isScanning)
             }
-            .buttonStyle(.bordered)
-            .disabled(viewModel.isScanning)
-            
-            Button {
-                viewModel.addEntry()
-            } label: {
-                Label("Save Entry", systemImage: "square.and.arrow.down")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(viewModel.isScanning)
         }
     }
     
