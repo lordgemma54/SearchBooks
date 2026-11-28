@@ -146,28 +146,65 @@ struct ScanView: View {
             
             Divider()
             
-            HStack {
+            HStack() {
                 Text("Sort by")
                 
-                Spacer()
+//                Spacer() // ------------------------
+                
+                Button {
+                    withAnimation {
+                        viewModel.sortByDate()
+                    }
+                } label: {
+//                    Label("Date", systemImage: "clock")
+                    HStack(spacing: 4) {
+                        Text(viewModel.sortType == .date && viewModel.isAscending ? "Oldest" : "Newest")
+                        if viewModel.sortType == .date {
+                            Image(systemName: viewModel.isAscending ? "chevron.up" : "chevron.down")
+                        }
+                    }
+                }
+                .buttonStyle(.bordered)
+                .tint(viewModel.sortType == .title ? .accentColor : .secondary)
+                .font(.caption)
+                
+//                Divider() // ------------------------
                 
                 Button {
                     withAnimation {
                         viewModel.sortByTitle()
                     }
                 } label: {
-                    Label("Title", systemImage: "book")
+//                    Label("Title", systemImage: "book")
+                    HStack(spacing: 4) {
+                        Text("Title")
+                        if viewModel.sortType == .title {
+                            Image(systemName: viewModel.isAscending ? "chevron.up" : "chevron.down")
+                        }
+                    }
                 }
+                .buttonStyle(.bordered)
+                .tint(viewModel.sortType == .title ? .accentColor : .secondary)
+                .font(.caption)
                 
-                Divider()
+                Divider() // ------------------------
                
                 Button {
                     withAnimation {
                         viewModel.sortByAuthor()
                     }
                 } label: {
-                    Label("Author", systemImage: "person")
+//                    Label("Author", systemImage: "person")
+                    HStack(spacing: 4) {
+                        Text("Author")
+                        if viewModel.sortType == .author {
+                            Image(systemName: viewModel.isAscending ? "chevron.up" : "chevron.down")
+                        }
+                    }
                 }
+                .buttonStyle(.bordered)
+                .tint(viewModel.sortType == .title ? .accentColor : .secondary)
+                .font(.caption)
                 
                 
             }

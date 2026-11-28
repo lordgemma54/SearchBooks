@@ -10,6 +10,10 @@ import PhotosUI
 import SwiftUI
 import Combine
 
+enum SortOption {
+    case date, title, author
+}
+
 @MainActor
 final class QuoteViewModel : ObservableObject {
     
@@ -20,6 +24,9 @@ final class QuoteViewModel : ObservableObject {
     @Published var errMsg : String?
     @Published var title : String = ""
     @Published var author : String = ""
+    
+    @Published var sortType: SortOption = .date
+    @Published var isAscending: Bool = false
     
     private let storage = QuoteStorage()
     private let textReader = TextRecognitionService()
@@ -89,27 +96,69 @@ final class QuoteViewModel : ObservableObject {
     
     
     func sortByTitle() {
-        entries.sort {
-            let first = $0.title ?? "\u{FFFF}"
-            let second = $1.title ?? "\u{FFFF}"
-            return first.localizedCaseInsensitiveCompare(second) == .orderedAscending
+        if sortType == .title {
+            isAscending.toggle()
+        } else {
+            sortType = .title
+            isAscending = true
         }
+        applySort()
     }
     
     func sortByAuthor() {
-        entries.sort {
-            let first = $0.author ?? "\u{FFFF}"
-            let second = $1.author ?? "\u{FFFF}"
-            return first.localizedCaseInsensitiveCompare(second) == .orderedAscending
+        if sortType == .author {
+            isAscending.toggle()
+        } else {
+            sortType = .author
+            isAscending = true
         }
+        applySort()
     }
     
-//    func sortByDate() {
-//        entries.sort {
-//            let first = $0.createdAt
-//            let second = $1.createdAt
-//            return second(first) == .orderedAscending
-//        }
-//    }
+    func sortByDate() {
+        if sortType == .date {
+            isAscending.toggle()
+        } else {
+            sortType = .date
+            isAscending = true
+        }
+        applySort()
+    }
+    
+    private func applySort() {
+        entries.sort { first, second in
+            switch sortType {
+            case .title:
+                switch (first.title,  second.title) {
+                case let (t1?, t2?):
+                    let result = t1.localizedCaseInsensitiveCompare(t2)
+                    return isAscending ? (result == .orderedAscending) : (result == .orderedDescending)
+                case (_?, nil):
+                    return true
+                case (nil, _?):
+                    return false
+                case (nil, nil):
+                    return false
+                }
+                
+            case .author:
+                switch (first.author, second.author) {
+                case let (a1?, a2?):
+                    let result = a1.localizedCaseInsensitiveCompare(a2)
+                    return isAscending ? (result == .orderedAscending) : (result == .orderedDescending)
+                case(_?, nil):
+                    return true
+                case(nil, _?):
+                    return false
+                case(nil, nil):
+                    return false
+                }
+                
+            case .date:
+                return isAscending ? (first.createdAt < second.createdAt) : (first.createdAt > second.createdAt)
+                
+            }
+        }
+    }
     
 }
