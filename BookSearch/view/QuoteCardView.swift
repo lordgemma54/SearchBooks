@@ -11,6 +11,7 @@ struct QuoteCardView : View {
     
     let entry: QuoteEntry
     let onDelete: () -> Void
+    let onEdit: () -> Void
 
     private var formattedDate: String {
         entry.createdAt.formatted(date: .abbreviated, time: .shortened)
@@ -29,10 +30,17 @@ struct QuoteCardView : View {
             HStack {
                 Spacer()
                 
-                Button(role: .destructive, action: onDelete) {
-                    Label("Delete", systemImage: "trash")
+                Button(action: onEdit) {
+                    Label("", systemImage: "square.and.pencil")
                 }
                 .font(.subheadline)
+                
+                Button(role: .destructive, action: onDelete) {
+                    Label("", systemImage: "trash")
+                }
+                .font(.subheadline)
+                
+
             }
         }
         .padding(14)

@@ -143,6 +143,8 @@ struct ScanView: View {
                 ForEach(viewModel.entries) {entry in
                     QuoteCardView(entry: entry) {
                         viewModel.deleteEntry(entry)
+                    } onEdit: {
+                        viewModel.editEntry(entry)
                     }
                 }
             }
