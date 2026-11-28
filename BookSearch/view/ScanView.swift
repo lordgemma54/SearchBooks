@@ -17,10 +17,6 @@ struct ScanView: View {
     var body: some View {
         NavigationStack {
             Group {
-//                Text("Quote Scanner")
-//                    .font(.title)
-//                    .fontWeight(.bold)
-                
                 if viewModel.isLoading {
                     ProgressView()
                 } else {
@@ -35,8 +31,6 @@ struct ScanView: View {
                     }
                 }
             }
-//            .navigationTitle("Quote Scanner")
-//            .frame(maxWidth: .infinity)
             .task {
                 viewModel.loadEntries()
             }
@@ -69,7 +63,7 @@ struct ScanView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Enter or select a quote")
                 .font(.title)
-                .fontWeight(.bold)
+                .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
         }
     }
@@ -140,23 +134,24 @@ struct ScanView: View {
     
     private var entriesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
+            Divider()
             Text("Saved Quotes")
-                .font(.headline)
+                .font(.title)
+                .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
             
             Divider()
             
             HStack() {
                 Text("Sort by")
-                
-//                Spacer() // ------------------------
+                    .fontWeight(.semibold)
+//                Divider()
                 
                 Button {
                     withAnimation {
                         viewModel.sortByDate()
                     }
                 } label: {
-//                    Label("Date", systemImage: "clock")
                     HStack(spacing: 4) {
                         Text(viewModel.sortType == .date && viewModel.isAscending ? "Oldest" : "Newest")
                         if viewModel.sortType == .date {
@@ -164,18 +159,15 @@ struct ScanView: View {
                         }
                     }
                 }
-                .buttonStyle(.bordered)
-                .tint(viewModel.sortType == .title ? .accentColor : .secondary)
-                .font(.caption)
+                .tint(viewModel.sortType == .date ? .accentColor : .secondary)
                 
-//                Divider() // ------------------------
+                Divider() // ------------------------
                 
                 Button {
                     withAnimation {
                         viewModel.sortByTitle()
                     }
                 } label: {
-//                    Label("Title", systemImage: "book")
                     HStack(spacing: 4) {
                         Text("Title")
                         if viewModel.sortType == .title {
@@ -183,9 +175,7 @@ struct ScanView: View {
                         }
                     }
                 }
-                .buttonStyle(.bordered)
                 .tint(viewModel.sortType == .title ? .accentColor : .secondary)
-                .font(.caption)
                 
                 Divider() // ------------------------
                
@@ -194,7 +184,6 @@ struct ScanView: View {
                         viewModel.sortByAuthor()
                     }
                 } label: {
-//                    Label("Author", systemImage: "person")
                     HStack(spacing: 4) {
                         Text("Author")
                         if viewModel.sortType == .author {
@@ -202,11 +191,7 @@ struct ScanView: View {
                         }
                     }
                 }
-                .buttonStyle(.bordered)
-                .tint(viewModel.sortType == .title ? .accentColor : .secondary)
-                .font(.caption)
-                
-                
+                .tint(viewModel.sortType == .author ? .accentColor : .secondary)
             }
             .frame(maxWidth: .infinity)
             .padding(.horizontal)

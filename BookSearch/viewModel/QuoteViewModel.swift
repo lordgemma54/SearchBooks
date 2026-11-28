@@ -57,13 +57,13 @@ final class QuoteViewModel : ObservableObject {
         author = ""
         errMsg = nil
         storage.saveEntries(entries)
-    }
+        }
     
     
     func deleteEntry(_ entry: QuoteEntry) {
         entries.removeAll { $0.id == entry.id }
         storage.saveEntries(entries)
-    }
+        }
     
     
     func editEntry(_ entry: QuoteEntry) {
@@ -92,8 +92,9 @@ final class QuoteViewModel : ObservableObject {
         }
         
         isScanning = false
-    }
+        }
     
+//   I had a simpler sorting functionality here but needed a more robust feature that allowed for ascending and descending toggling -  I had to google some of the syntax used here (specifically in the switch statement below)
     
     func sortByTitle() {
         if sortType == .title {

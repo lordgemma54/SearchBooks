@@ -12,9 +12,6 @@ struct QuoteCardView : View {
     let entry: QuoteEntry
     let onDelete: () -> Void
     let onEdit: () -> Void
-
-//    var title: String
-//    var author : String
     
     private var formattedDate: String {
         entry.createdAt.formatted(date: .abbreviated, time: .shortened)
