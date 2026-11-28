@@ -87,4 +87,29 @@ final class QuoteViewModel : ObservableObject {
         isScanning = false
     }
     
+    
+    func sortByTitle() {
+        entries.sort {
+            let first = $0.title ?? "\u{FFFF}"
+            let second = $1.title ?? "\u{FFFF}"
+            return first.localizedCaseInsensitiveCompare(second) == .orderedAscending
+        }
+    }
+    
+    func sortByAuthor() {
+        entries.sort {
+            let first = $0.author ?? "\u{FFFF}"
+            let second = $1.author ?? "\u{FFFF}"
+            return first.localizedCaseInsensitiveCompare(second) == .orderedAscending
+        }
+    }
+    
+//    func sortByDate() {
+//        entries.sort {
+//            let first = $0.createdAt
+//            let second = $1.createdAt
+//            return second(first) == .orderedAscending
+//        }
+//    }
+    
 }

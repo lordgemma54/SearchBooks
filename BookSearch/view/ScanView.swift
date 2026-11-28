@@ -78,7 +78,7 @@ struct ScanView: View {
     private var editorSection: some View {
         VStack {
             TextEditor(text: $viewModel.draftText)
-                .frame(minHeight: 170)
+                .frame(minHeight: 85)
                 .padding(8)
                 .overlay(
                     RoundedRectangle(cornerRadius: 14)
@@ -140,10 +140,39 @@ struct ScanView: View {
     
     private var entriesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Divider()
             Text("Saved Quotes")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
+            
+            Divider()
+            
+            HStack {
+                Text("Sort by")
+                
+                Spacer()
+                
+                Button {
+                    withAnimation {
+                        viewModel.sortByTitle()
+                    }
+                } label: {
+                    Label("Title", systemImage: "book")
+                }
+                
+                Divider()
+               
+                Button {
+                    withAnimation {
+                        viewModel.sortByAuthor()
+                    }
+                } label: {
+                    Label("Author", systemImage: "person")
+                }
+                
+                
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal)
             
             if viewModel.entries.isEmpty {
                 Text("No saved quotes")
@@ -178,7 +207,6 @@ struct ScanView: View {
             viewModel.errMsg = "Unable to read the selected iamge"
         }
     }
-    
 }
 
 
