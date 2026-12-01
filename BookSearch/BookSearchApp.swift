@@ -10,6 +10,27 @@ import SwiftUI
 import FirebaseCore
 import FirebaseAuth
 
+/* NOTES FOR FINAL PROJECT
+    1- How are quotes split? quotes should be grouped with the book they belong to and uncategorized quotes are all on the quotes page
+    2- providing a value in the title field of a quote should automatically group it with the book it belongs to - if the book is on your bookshelf
+    3- Detail View - all the relevant fields for your book should draw metadata from GB api
+    4- you should be able to provide your own rating for each book
+    5- Notes should also belong to each book - should it have its own dedicated, centralized page where you can store uncategorized notes
+    6- wishlist with barcode scanner?
+ 
+ Features to add -
+    * launch screen
+    * bookshelf home page
+    * notes page?
+    * wishlist
+    * firebase connectivity?
+ 
+ 
+ */
+
+
+
+
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
