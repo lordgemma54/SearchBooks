@@ -1,0 +1,24 @@
+//
+//  NoteEntry.swift
+//  BookSearch
+//
+//  Created by rahul v on 12/1/26.
+//
+
+import Foundation
+
+struct NoteEntry : Codable, Identifiable {
+    let id : UUID
+    let text : String
+    let title : String?
+    let author : String?
+    let createdAt : Date
+    
+    init(id: UUID, text: String, title: String? = nil, author: String? = nil, createdAt: Date = Date()) {
+        self.id = id
+        self.text = text
+        self.title = title
+        self.author = author
+        self.createdAt = createdAt
+    }
+}
