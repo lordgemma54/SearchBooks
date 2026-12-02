@@ -17,6 +17,7 @@ import FirebaseAuth
     4- you should be able to provide your own rating for each book
     5- Notes should also belong to each book - should it have its own dedicated, centralized page where you can store uncategorized notes
     6- wishlist with barcode scanner?
+    7- userBook must be different than a standard book object
  
  Features to add -
     * launch screen
