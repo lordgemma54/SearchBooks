@@ -54,7 +54,7 @@ struct BookSearchApp: App {
     var body: some Scene {
         WindowGroup {
             if authvm.isLoggedIn {
-                BookListView()
+                ShelfView()
                     .environmentObject(books)
                     .environmentObject(authvm)
                     .environmentObject(wishlist)

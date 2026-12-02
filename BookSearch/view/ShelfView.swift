@@ -7,12 +7,19 @@
 
 import SwiftUI
 
-//struct ShelfView: View {
-//    var body: some View {
-//        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-//    }
-//}
-//
-//#Preview {
-//    ShelfView()
-//}
+struct ShelfView: View {
+    var body: some View {
+        NavigationStack {
+            NavigationLink("Search") {
+                BookListView()
+            }
+            NavigationLink("Wishlist") {                
+                WishlistView()
+            }
+        }
+    }
+}
+
+#Preview {
+    ShelfView()
+}
