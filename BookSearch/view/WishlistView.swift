@@ -12,8 +12,26 @@ struct WishlistView: View {
     @EnvironmentObject var wishlist : WishlistViewModel
     
     var body: some View {
-        ForEach(wishlist.wishlistedBooks) { book in
-            BookCardView(book: book)
+        NavigationStack {
+            if wishlist.isLoading {
+                ProgressView()
+            } else {
+                ScrollView {
+                    if !wishlist.wishlistedBooks.isEmpty {
+                        ForEach(wishlist.wishlistedBooks) { book in
+                            BookCardView(book: book)
+                        }
+                    } else {
+                        Text("Your Wishlist is empty")
+                            .foregroundStyle(.secondary)
+                            .padding(.top, 40)
+                    }
+                    
+                }
+            }
+        }
+        .onAppear {
+            wishlist.loadWishlist()
         }
     }
 }
