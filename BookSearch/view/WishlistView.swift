@@ -20,6 +20,7 @@ struct WishlistView: View {
                     if !wishlist.wishlistedBooks.isEmpty {
                         ForEach(wishlist.wishlistedBooks) { book in
                             BookCardView(book: book)
+                            Divider()
                         }
                     } else {
                         Text("Your Wishlist is empty")
@@ -28,6 +29,7 @@ struct WishlistView: View {
                     }
                     
                 }
+                .padding()
             }
         }
         .onAppear {

@@ -46,10 +46,11 @@ struct BookDetailView: View {
 //  --------------------------- Add to wishlist button ---------------------------
                 Button(action: {
                     wishlist.addToWishlist(book: book)
-                    wishlist.isWishlisted = true
+//                    wishlist.isWishlisted = true
                     print(wishlist.wishlistedBooks)
                 }) {
-                    Image(systemName: wishlist.isWishlisted ? "heart.fill" : "heart")
+                    Image(systemName: wishlist.isWishlisted(book: book) ? "heart.fill" : "heart")
+//                    wishlist.isWishlisted ? "heart.fill" :
                         .padding(6)
                         .foregroundStyle(.red)
 //                        .background(Color.black.opacity(0.35))

@@ -15,8 +15,9 @@ class WishlistViewModel : ObservableObject {
     @Published var isLoading : Bool = false
     
     private let wishlistKey = "wishlist_entries"
-    var isWishlisted = false
+//    var isWishlisted = false
     
+    // only add non duplicates
     func addToWishlist (book : BookModel) {
         wishlistedBooks.append(book)
         
@@ -24,30 +25,39 @@ class WishlistViewModel : ObservableObject {
             let data = try JSONEncoder().encode(wishlistedBooks)
             UserDefaults.standard.set(data, forKey: wishlistKey)
         } catch {
-            print("could not save wishlist")
+            print("could not save to wishlist")
         }
     }
     
     
-    func loadWishlist() -> [BookModel] {
+    func loadWishlist() {
         isLoading = true
         defer { isLoading = false }
         
         guard let data = UserDefaults.standard.data(forKey: wishlistKey) else {
             wishlistedBooks = []
-            return wishlistedBooks
+            return
         }
         
         do {
             let loadedWishlist = try JSONDecoder().decode([BookModel].self, from: data)
             wishlistedBooks = loadedWishlist
             print("wishlist loaded successfully: ", wishlistedBooks)
-            return wishlistedBooks
+            return
 //                .sorted { $0.title > $1.title}
         } catch {
             print("failed to load entries: \(error)")
-            return []
+            wishlistedBooks = []
+            return
         }
+        
+    }
+    func isWishlisted(book: BookModel) -> Bool {
+        wishlistedBooks.contains { $0.id == book.id}
+    }
+    
+    
+    func deleteFromWishlist() {
         
     }
 }
