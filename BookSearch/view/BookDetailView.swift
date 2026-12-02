@@ -13,7 +13,7 @@ struct BookDetailView: View {
 //    var myBook : UserBookModel = nil
     
     @EnvironmentObject private var wishlist : WishlistViewModel
-    @EnvironmentObject private var myBooks : ShelfViewModel
+//    @EnvironmentObject private var myBooks : ShelfViewModel
     
     var body: some View {
         ScrollView {
@@ -48,9 +48,9 @@ struct BookDetailView: View {
                 Button(action: {
                     wishlist.toggleWishlistedBook(book: book)
                 }) {
-                    Image(systemName: book.isWishlisted ? "heart.fill" : "heart")
+                    Image(systemName: "heart.fill")
                         .padding(6)
-                        .foregroundStyle(book.isWishlisted ? .red : .white)
+                        .foregroundStyle(.red)
                         .background(Color.black.opacity(0.35))
                 }
 //  --------------------------- Add to MyBooks button ---------------------------
