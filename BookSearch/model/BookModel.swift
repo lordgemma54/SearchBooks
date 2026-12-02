@@ -10,6 +10,9 @@ import Foundation
 struct BookModel : Codable, Identifiable {
     var id : String
     
+//               --------------------------- wishlist ---------------------------
+    var isWishlisted : Bool = false
+//               --------------------------- wishlist ---------------------------
     let volumeInfo : VolumeInfo
     
 }

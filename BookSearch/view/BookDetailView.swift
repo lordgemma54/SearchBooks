@@ -10,6 +10,10 @@ import SwiftUI
 struct BookDetailView: View {
     
     var book : BookModel
+//    var myBook : UserBookModel = nil
+    
+    @EnvironmentObject private var wishlist : WishlistViewModel
+    @EnvironmentObject private var myBooks : ShelfViewModel
     
     var body: some View {
         ScrollView {
@@ -40,6 +44,26 @@ struct BookDetailView: View {
                 
                 Divider()
                 
+//  --------------------------- Add to wishlist button ---------------------------
+                Button(action: {
+                    wishlist.toggleWishlistedBook(book: book)
+                }) {
+                    Image(systemName: book.isWishlisted ? "heart.fill" : "heart")
+                        .padding(6)
+                        .foregroundStyle(book.isWishlisted ? .red : .white)
+                        .background(Color.black.opacity(0.35))
+                }
+//  --------------------------- Add to MyBooks button ---------------------------
+//                Button(action: {
+//                    myBooks.addMyBook(myBook: myBook)
+//                }) {
+//                    Image(systemName: myBooks.bookAdded ? "plus" : "minus")
+//                        .padding(6)
+//                        .foregroundStyle(.blue)
+//                }
+//  --------------------------- Add to MyBooks button ---------------------------
+
+
                 Text("Publisher: ").bold() + Text(book.volumeInfo.publisher ?? "Unknown")
                 Text("Published: ").bold() + Text(book.volumeInfo.publishedDate ?? "Unknown")
                 
@@ -61,6 +85,7 @@ struct BookDetailView: View {
                         Text("Rating: ").bold() + Text("\(fmtRating)/5")
                     }
                 }
+                
                 
               
                 
