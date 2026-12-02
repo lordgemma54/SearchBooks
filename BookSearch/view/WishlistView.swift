@@ -8,11 +8,17 @@
 import SwiftUI
 
 struct WishlistView: View {
+    
+    @EnvironmentObject var wishlist : WishlistViewModel
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ForEach(wishlist.wishlistedBooks) { book in
+            BookCardView(book: book)
+        }
     }
 }
 
 #Preview {
     WishlistView()
+        .environmentObject(WishlistViewModel())
 }

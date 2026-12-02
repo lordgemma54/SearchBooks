@@ -5,11 +5,21 @@
 //  Created by rahul v on 12/2/26.
 //
 
+import SwiftUI
 import Foundation
 import Combine
 
 class WishlistViewModel : ObservableObject {
-    func toggleWishlistedBook(book: BookModel) {
-//      copy this favorite book to the [UserBookModel] array used to store a users books
+    
+    @Published var wishlistedBooks : [BookModel] = []
+    
+    var isWishlisted = false
+    
+    func addToWishlist (book : BookModel) {
+        wishlistedBooks.append(book)
     }
+    
+//    func toggleWishlistedBook(book: BookModel) {
+//       
+//    }
 }

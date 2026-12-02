@@ -10,7 +10,6 @@ import SwiftUI
 struct BookDetailView: View {
     
     var book : BookModel
-//    var myBook : UserBookModel = nil
     
     @EnvironmentObject private var wishlist : WishlistViewModel
 //    @EnvironmentObject private var myBooks : ShelfViewModel
@@ -46,12 +45,14 @@ struct BookDetailView: View {
                 
 //  --------------------------- Add to wishlist button ---------------------------
                 Button(action: {
-                    wishlist.toggleWishlistedBook(book: book)
+                    wishlist.addToWishlist(book: book)
+                    wishlist.isWishlisted = true
+                    print(wishlist.wishlistedBooks)
                 }) {
-                    Image(systemName: "heart.fill")
+                    Image(systemName: wishlist.isWishlisted ? "heart.fill" : "heart")
                         .padding(6)
                         .foregroundStyle(.red)
-                        .background(Color.black.opacity(0.35))
+//                        .background(Color.black.opacity(0.35))
                 }
 //  --------------------------- Add to MyBooks button ---------------------------
 //                Button(action: {
