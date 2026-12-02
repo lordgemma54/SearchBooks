@@ -19,12 +19,13 @@ struct WishlistView: View {
                 ScrollView {
                     if !wishlist.wishlistedBooks.isEmpty {
                         ForEach(wishlist.wishlistedBooks) { book in
-//                            BookCardView(book: book)
                             NavigationLink {
                                 BookDetailView(book : book)
                             } label: {
                                 BookCardView(book : book)
                             }
+                            .buttonStyle(.plain)
+                            
                             Divider()
                         }
                     } else {
