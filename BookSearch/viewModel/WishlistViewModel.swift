@@ -55,9 +55,5 @@ class WishlistViewModel : ObservableObject {
     func isWishlisted(book: BookModel) -> Bool {
         wishlistedBooks.contains { $0.id == book.id}
     }
-    
-    
-    func deleteFromWishlist() {
-        
-    }
+
 }
