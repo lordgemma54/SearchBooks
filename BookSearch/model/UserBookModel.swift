@@ -7,10 +7,10 @@
 
 import Foundation
 
-struct UserBookModel : Codable, Identifiable {
+struct UserBookModel : Identifiable {
     var id : String
-    let volumeInfo : VolumeInfo
-    let imageLinks : ImageLinks?
+//    let volumeInfo : VolumeInfo
+//    let imageLinks : ImageLinks?
     
 /*    Why do these need to be optionals if every book must have a title
     and author at the minimum? How to handle this scenario

@@ -12,7 +12,7 @@ struct BookDetailView: View {
     var book : BookModel
     
     @EnvironmentObject private var wishlist : WishlistViewModel
-//    @EnvironmentObject private var myBooks : ShelfViewModel
+    @EnvironmentObject private var myBooks : ShelfViewModel
     
     var body: some View {
         ScrollView {
@@ -23,7 +23,7 @@ struct BookDetailView: View {
                     image
                         .resizable()
                         .scaledToFit()
-                
+                    
                 }placeholder : {
                     Image(systemName: "book.closed")
                         .resizable()
@@ -43,68 +43,70 @@ struct BookDetailView: View {
                 
                 Divider()
                 
-//  --------------------------- Add to wishlist button ---------------------------
-                Button(action: {
-                    wishlist.toggleWished(book: book)
-//                    wishlist.isWishlisted = true
-//                    print(wishlist.wishlistedBooks)
-                }) {
-                    Image(systemName: wishlist.isWishlisted(book: book) ? "heart.fill" : "heart")
-//                    wishlist.isWishlisted ? "heart.fill" :
-                        .padding(6)
-                        .foregroundStyle(.red)
-//                        .background(Color.black.opacity(0.35))
-                }
-//  --------------------------- Add to MyBooks button ---------------------------
-//                Button(action: {
-//                    myBooks.addMyBook(myBook: myBook)
-//                }) {
-//                    Image(systemName: myBooks.bookAdded ? "plus" : "minus")
-//                        .padding(6)
-//                        .foregroundStyle(.blue)
-//                }
-//  --------------------------- Add to MyBooks button ---------------------------
-
-
-                Text("Publisher: ").bold() + Text(book.volumeInfo.publisher ?? "Unknown")
-                Text("Published: ").bold() + Text(book.volumeInfo.publishedDate ?? "Unknown")
-                
-                if let pageCount = book.volumeInfo.pageCount {
-                    Text("Page Count: ").bold() + Text("\(pageCount)")
-                } else {
-                    Text("Page Count: ").bold() + Text("Unknown")
-                }
-                
-                Text("Categories: ").bold() + Text(book.volumeInfo.categories?.joined(separator: ", ") ?? "Unknown")
-                
-                
-                if let rating = book.volumeInfo.averageRating {
-                    let fmtRating = rating.formatted(.number.precision(.fractionLength(2)))
-                    
-                    if let rtgCount = book.volumeInfo.ratingsCount {
-                        Text("Rating: ").bold() + Text("\(fmtRating)/5 (\(rtgCount))")
-                    }else {
-                        Text("Rating: ").bold() + Text("\(fmtRating)/5")
+                HStack {
+                    //  --------------------------- Add to wishlist button ---------------------------
+                    Button(action: {
+                        wishlist.toggleWished(book: book)
+                        //                    print(wishlist.wishlistedBooks)
+                    }) {
+                        Image(systemName: wishlist.isWishlisted(book: book) ? "heart.fill" : "heart")
+                        //                    wishlist.isWishlisted ? "heart.fill" :
+                            .padding(6)
+                            .foregroundStyle(.red)
+                        //                        .background(Color.black.opacity(0.35))
                     }
+                    //  --------------------------- Add to MyBooks button ---------------------------
+                    Button(action: {
+                        //                    myBooks.addMyBook(myBook: myBook)
+                    }) {
+                        Image(systemName: "plus")
+                            .padding(6)
+                            .foregroundStyle(.blue)
+                                        }
+                        //  --------------------------- Add to MyBooks button ---------------------------
+                        
                 }
-                
-                
-              
-                
-                Divider()
-                Text("Description")
-                    .font(.headline)
-                
-                Text(book.volumeInfo.description ?? "No Description Available")
-                    .font(.body)
+                    
+                    Text("Publisher: ").bold() + Text(book.volumeInfo.publisher ?? "Unknown")
+                    Text("Published: ").bold() + Text(book.volumeInfo.publishedDate ?? "Unknown")
+                    
+                    if let pageCount = book.volumeInfo.pageCount {
+                        Text("Page Count: ").bold() + Text("\(pageCount)")
+                    } else {
+                        Text("Page Count: ").bold() + Text("Unknown")
+                    }
+                    
+                    Text("Categories: ").bold() + Text(book.volumeInfo.categories?.joined(separator: ", ") ?? "Unknown")
+                    
+                    
+                    if let rating = book.volumeInfo.averageRating {
+                        let fmtRating = rating.formatted(.number.precision(.fractionLength(2)))
+                        
+                        if let rtgCount = book.volumeInfo.ratingsCount {
+                            Text("Rating: ").bold() + Text("\(fmtRating)/5 (\(rtgCount))")
+                        }else {
+                            Text("Rating: ").bold() + Text("\(fmtRating)/5")
+                        }
+                    }
+                    
+                    
+                    
+                    
+                    Divider()
+                    Text("Description")
+                        .font(.headline)
+                    
+                    Text(book.volumeInfo.description ?? "No Description Available")
+                        .font(.body)
+                }
+                .padding()
             }
-            .padding()
+            .navigationTitle("Book Details")
+            .navigationBarTitleDisplayMode(.inline)
         }
-        .navigationTitle("Book Details")
-        .navigationBarTitleDisplayMode(.inline)
     }
-}
 
 //#Preview {
 //    BookDetailView()
+//        .environmentObject(BooksViewModel())
 //}
