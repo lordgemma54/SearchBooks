@@ -22,7 +22,6 @@ class BooksViewModel : ObservableObject {
     @Published var errorMsg: String?
 
     func fetchBooks(searchTerm : String) async {
-        
         guard !searchTerm.trimmingCharacters(in: .whitespaces).isEmpty else { return }
         
         isLoading = true
@@ -73,7 +72,7 @@ class BooksViewModel : ObservableObject {
         return decodedResponse.items ?? []
     }
     
-    
+   
     
     
     struct BooksAPIResponse : Codable {

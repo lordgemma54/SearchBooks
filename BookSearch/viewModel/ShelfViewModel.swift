@@ -12,10 +12,29 @@ class ShelfViewModel : ObservableObject {
 
     @Published var myBooks : [UserBookModel] = []
     
+//    var book : BookModel? = nil
     var bookAdded : Bool = false
     
-    func addMyBook(myBook: UserBookModel) {
-//        convert BookModel to UserBookModel?
+    func addMyBook(book: BookModel) {
+        let myBook = convertBook(book: book)
         myBooks.append(myBook)
+    }
+    
+    
+    private func convertBook(book: BookModel) -> UserBookModel {
+        let smallThumb = book.volumeInfo.imageLinks?.smallThumbnail?.replacingOccurrences(of: "http://", with: "https://")
+        
+        let thumbnail = book.volumeInfo.imageLinks?.smallThumbnail?.replacingOccurrences(of: "http://", with: "https://")
+        
+        let myBook = UserBookModel (
+            title: book.volumeInfo.title ?? "Untitled",
+            authors: book.volumeInfo.authors ?? [],
+            rating: book.volumeInfo.averageRating,
+            categories: book.volumeInfo.categories,
+            shelfImg: smallThumb,
+            detailImg: thumbnail
+            )
+        
+        return myBook
     }
 }

@@ -51,6 +51,7 @@ struct BookSearchApp: App {
     @StateObject var books = BooksViewModel()
     @StateObject var authvm = AuthViewModel()
     @StateObject var wishlist = WishlistViewModel()
+    @StateObject var shelf = ShelfViewModel()
     
     var body: some Scene {
         WindowGroup {
@@ -59,6 +60,7 @@ struct BookSearchApp: App {
                     .environmentObject(books)
                     .environmentObject(authvm)
                     .environmentObject(wishlist)
+                    .environmentObject(shelf)
             } else {
                 LoginView()
                     .environmentObject(authvm)

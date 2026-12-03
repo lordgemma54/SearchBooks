@@ -13,6 +13,7 @@ struct BookDetailView: View {
     
     @EnvironmentObject private var wishlist : WishlistViewModel
     @EnvironmentObject private var myBooks : ShelfViewModel
+//    @EnvironmentObject private var shelf : BooksViewModel
     
     var body: some View {
         ScrollView {
@@ -57,7 +58,7 @@ struct BookDetailView: View {
                     }
                     //  --------------------------- Add to MyBooks button ---------------------------
                     Button(action: {
-                        //                    myBooks.addMyBook(myBook: myBook)
+                            myBooks.addMyBook(book: book)
                     }) {
                         Image(systemName: "plus")
                             .padding(6)

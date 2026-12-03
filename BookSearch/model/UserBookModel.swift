@@ -8,7 +8,7 @@
 import Foundation
 
 struct UserBookModel : Identifiable {
-    var id : String
+    var id = UUID()
 //    let volumeInfo : VolumeInfo
 //    let imageLinks : ImageLinks?
     
@@ -16,10 +16,13 @@ struct UserBookModel : Identifiable {
     and author at the minimum? How to handle this scenario
  */
     
-    let title : String?
+    let title : String
     let authors : [String]
-    let rating : Double
+    let rating : Double?
     let categories : [String]?
+    let shelfImg : String?
+    let detailImg : String?
+    
     
     var quotes : [QuoteEntry] = []
     var notes : [NoteEntry] = []
