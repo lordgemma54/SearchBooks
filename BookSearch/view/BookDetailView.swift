@@ -11,6 +11,9 @@ struct BookDetailView: View {
     
     var book : BookModel
     
+    @EnvironmentObject private var wishlist : WishlistViewModel
+//    @EnvironmentObject private var myBooks : ShelfViewModel
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
@@ -40,6 +43,29 @@ struct BookDetailView: View {
                 
                 Divider()
                 
+//  --------------------------- Add to wishlist button ---------------------------
+                Button(action: {
+                    wishlist.toggleWished(book: book)
+//                    wishlist.isWishlisted = true
+//                    print(wishlist.wishlistedBooks)
+                }) {
+                    Image(systemName: wishlist.isWishlisted(book: book) ? "heart.fill" : "heart")
+//                    wishlist.isWishlisted ? "heart.fill" :
+                        .padding(6)
+                        .foregroundStyle(.red)
+//                        .background(Color.black.opacity(0.35))
+                }
+//  --------------------------- Add to MyBooks button ---------------------------
+//                Button(action: {
+//                    myBooks.addMyBook(myBook: myBook)
+//                }) {
+//                    Image(systemName: myBooks.bookAdded ? "plus" : "minus")
+//                        .padding(6)
+//                        .foregroundStyle(.blue)
+//                }
+//  --------------------------- Add to MyBooks button ---------------------------
+
+
                 Text("Publisher: ").bold() + Text(book.volumeInfo.publisher ?? "Unknown")
                 Text("Published: ").bold() + Text(book.volumeInfo.publishedDate ?? "Unknown")
                 
@@ -61,6 +87,7 @@ struct BookDetailView: View {
                         Text("Rating: ").bold() + Text("\(fmtRating)/5")
                     }
                 }
+                
                 
               
                 

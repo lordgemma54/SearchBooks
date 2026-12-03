@@ -26,7 +26,8 @@ import FirebaseAuth
     * wishlist
     * firebase connectivity?
  
- 
+ FIXES:
+ Edit can permanently delete a quote if the user leaves without saving. Delete also happens immediately without confirmation or an undo option. The Google Books API key was committed to GitHub due to a typo in .gitignore. The exposed API key should be revoked and a new key generated.
  */
 
 
@@ -49,13 +50,15 @@ struct BookSearchApp: App {
     
     @StateObject var books = BooksViewModel()
     @StateObject var authvm = AuthViewModel()
+    @StateObject var wishlist = WishlistViewModel()
     
     var body: some Scene {
         WindowGroup {
             if authvm.isLoggedIn {
-                BookListView()
+                ShelfView()
                     .environmentObject(books)
                     .environmentObject(authvm)
+                    .environmentObject(wishlist)
             } else {
                 LoginView()
                     .environmentObject(authvm)
