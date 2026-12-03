@@ -12,6 +12,10 @@ struct WishlistView: View {
     @EnvironmentObject var wishlist : WishlistViewModel
     
     var body: some View {
+        Text("Wishlist")
+            .font(.subheadline)
+            .frame(maxWidth: .infinity)
+            
         NavigationStack {
             if wishlist.isLoading {
                 ProgressView()
@@ -38,9 +42,9 @@ struct WishlistView: View {
                 .padding()
             }
         }
-        .onAppear {
-            wishlist.loadWishlist()
-        }
+//        .onAppear {
+//            wishlist.loadWishlist()
+//        }
     }
 }
 

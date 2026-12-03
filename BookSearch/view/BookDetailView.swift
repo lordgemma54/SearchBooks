@@ -45,9 +45,9 @@ struct BookDetailView: View {
                 
 //  --------------------------- Add to wishlist button ---------------------------
                 Button(action: {
-                    wishlist.addToWishlist(book: book)
+                    wishlist.toggleWished(book: book)
 //                    wishlist.isWishlisted = true
-                    print(wishlist.wishlistedBooks)
+//                    print(wishlist.wishlistedBooks)
                 }) {
                     Image(systemName: wishlist.isWishlisted(book: book) ? "heart.fill" : "heart")
 //                    wishlist.isWishlisted ? "heart.fill" :
