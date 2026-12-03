@@ -24,7 +24,7 @@ class ShelfViewModel : ObservableObject {
     private func convertBook(book: BookModel) -> UserBookModel {
         let smallThumb = book.volumeInfo.imageLinks?.smallThumbnail?.replacingOccurrences(of: "http://", with: "https://")
         
-        let thumbnail = book.volumeInfo.imageLinks?.smallThumbnail?.replacingOccurrences(of: "http://", with: "https://")
+        let thumbnail = book.volumeInfo.imageLinks?.thumbnail?.replacingOccurrences(of: "http://", with: "https://")
         
         let myBook = UserBookModel (
             title: book.volumeInfo.title ?? "Untitled",

@@ -17,53 +17,60 @@ struct ShelfView: View {
     
     var body: some View {
         NavigationStack {
-            NavigationLink("Search") {
-                BookListView()
-            }
-            NavigationLink("Wishlist") {                
-                WishlistView()
-            }
-            
-            NavigationStack {
+            VStack(spacing: 12) {
+                HStack(spacing: 20){
+                    NavigationLink("Search") {
+                        BookListView()
+                    }
+                    NavigationLink("Wishlist") {
+                        WishlistView()
+                    }
+                }
+                .padding(.top, 8)
+                
+                Text("My Books")
+                    .font(.title2.bold())
+                
+                Divider()
+                
                 ScrollView {
                     LazyVGrid(columns: cols, spacing: 20) {
-                        ForEach(shelf.myBooks) { book in
-                            NavigationLink(destination: ShelfDetailView(userBook: book)) {
-                                BookshelfThumbnail(imageUrl: book.shelfImg, title: book.title)
+                        ForEach(shelf.myBooks) { myBook in
+                            NavigationLink(destination: ShelfDetailView(userBook: myBook)) {
+                                BookshelfThumbnail(imageUrl: myBook.shelfImg, title: myBook.title)
                             }
                             .buttonStyle(.plain)
                         }
                     }
                     .padding()
-                }
-                .navigationTitle("My Books")
+            }
             }
         }
+        
+               
+            
     }
 }
 
+// The sections below required plenty of googling because the small thumbnail images that the user should see in the shelf view were simply not loading despite the code being 'logically' correct. Searching revealed a well known bug relating to the loading of images inside a LazyVGrid so I had to load the image separately and caches it.
 
 struct BookshelfThumbnail : View {
     let imageUrl : String?
     let title : String?
     
+    @State private var loadedImg: UIImage?
+    @State private var isLoading = false
+    
     var body: some View {
         Group {
-            if let urlString = imageUrl, let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success( let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    case .failure:
-                        placeholderCover
-                    case .empty:
-                        ProgressView()
-                    @unknown default:
-                        placeholderCover
-                    }
-                }
+            if let loadedImg {
+                Image(uiImage: loadedImg)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 100, height: 150)
+                    .clipped()
+            } else if isLoading {
+                ProgressView()
             } else {
                 placeholderCover
             }
@@ -71,6 +78,33 @@ struct BookshelfThumbnail : View {
         .frame(width: 100, height: 150)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .shadow(radius: 3)
+        .task(id: imageUrl) {
+            await loadImage()
+        }
+    }
+    
+    private func loadImage() async {
+        guard let urlString = imageUrl,
+              let url = URL(string: urlString),
+              loadedImg == nil else { return }
+        
+        isLoading = true
+        defer { isLoading = false }
+        
+        do {
+            var request = URLRequest(url: url)
+            request.setValue("Mozilla/5.0", forHTTPHeaderField: "User-Agent")
+            
+            let (data, _) = try await URLSession.shared.data(for: request)
+            if let uiImage = UIImage(data: data) {
+                self.loadedImg = uiImage
+            }
+            
+        } catch {
+            if (error as? URLError)?.code != .cancelled {
+                print("image failed for \(title ?? "Uknown"): \(error.localizedDescription)")
+            }
+        }
     }
     
     private var placeholderCover : some View {
