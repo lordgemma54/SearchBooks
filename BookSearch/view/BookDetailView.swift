@@ -45,26 +45,29 @@ struct BookDetailView: View {
                 Divider()
                 
                 HStack {
-                    //  --------------------------- Add to wishlist button ---------------------------
+//  --------------------------- Add to wishlist button ---------------------------
                     Button(action: {
                         wishlist.toggleWished(book: book)
-                        //                    print(wishlist.wishlistedBooks)
+//                    print(wishlist.wishlistedBooks)
                     }) {
                         Image(systemName: wishlist.isWishlisted(book: book) ? "heart.fill" : "heart")
-                        //                    wishlist.isWishlisted ? "heart.fill" :
                             .padding(6)
                             .foregroundStyle(.red)
-                        //                        .background(Color.black.opacity(0.35))
                     }
-                    //  --------------------------- Add to MyBooks button ---------------------------
+//  --------------------------- Add to MyBooks button ---------------------------
                     Button(action: {
                             myBooks.addMyBook(book: book)
                     }) {
+//                        Image(systemName: myBooks.isInBookshelf(book: myBooks.convertBook(book: book)) ? "plus" : "minus")
+//                            .padding(6)
+//                            .foregroundStyle(.blue)
                         Image(systemName: "plus")
                             .padding(6)
                             .foregroundStyle(.blue)
-                                        }
-                        //  --------------------------- Add to MyBooks button ---------------------------
+                        }
+                    
+//                    add confirmation that book was added to shelf
+//  --------------------------- Add to MyBooks button ---------------------------
                         
                 }
                     

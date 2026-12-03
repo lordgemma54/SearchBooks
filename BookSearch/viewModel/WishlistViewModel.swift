@@ -52,16 +52,17 @@ class WishlistViewModel : ObservableObject {
         do {
             let loadedWishlist = try JSONDecoder().decode([BookModel].self, from: data)
             wishlistedBooks = loadedWishlist
-            print("wishlist loaded successfully: ", wishlistedBooks)
+            print("Wishlist loaded successfully: ", wishlistedBooks)
             return
 //                .sorted { $0.title > $1.title}
         } catch {
-            print("failed to load entries: \(error)")
+            print("Failed to load entries: \(error)")
             wishlistedBooks = []
             return
         }
         
     }
+    
     func isWishlisted(book: BookModel) -> Bool {
         wishlistedBooks.contains { $0.id == book.id}
     }

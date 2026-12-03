@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct UserBookModel : Identifiable {
+struct UserBookModel : Codable, Identifiable {
     var id = UUID()
 //    let volumeInfo : VolumeInfo
 //    let imageLinks : ImageLinks?
