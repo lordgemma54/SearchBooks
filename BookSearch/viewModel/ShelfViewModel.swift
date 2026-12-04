@@ -69,6 +69,7 @@ class ShelfViewModel : ObservableObject {
             title: book.volumeInfo.title ?? "Untitled",
             authors: book.volumeInfo.authors ?? [],
             rating: book.volumeInfo.averageRating,
+            ratingCount : book.volumeInfo.ratingsCount,
             categories: book.volumeInfo.categories,
             shelfImg: smallThumb,
             detailImg: thumbnail

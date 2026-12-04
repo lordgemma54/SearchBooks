@@ -25,7 +25,7 @@ struct BookDetailView: View {
                         .resizable()
                         .scaledToFit()
                     
-                }placeholder : {
+                } placeholder : {
                     Image(systemName: "book.closed")
                         .resizable()
                         .scaledToFit()

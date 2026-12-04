@@ -19,9 +19,10 @@ struct UserBookModel : Codable, Identifiable {
     let title : String
     let authors : [String]
     let rating : Double?
+    var ratingCount : Int?
     let categories : [String]?
     let shelfImg : String?
-    let detailImg : String?
+    var detailImg : String?
     
     
     var quotes : [QuoteEntry] = []
