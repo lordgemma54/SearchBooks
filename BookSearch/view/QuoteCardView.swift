@@ -19,54 +19,67 @@ struct QuoteCardView : View {
     
     
     var body: some View {
+
         VStack(alignment: .leading, spacing: 8) {
             Text(formattedDate)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .padding(.top, 2)
             
             Text(entry.text)
                 .font(.body)
                 .fontWeight(.semibold)
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                
+            Spacer(minLength: 0)
             
+            HStack(alignment: .bottom) {
+                VStack(alignment: .leading, spacing: 2) {
+//                    ------------ title and author section ------------
+                             if let title = entry.title, !title.isEmpty{
+                                 Text("Title: ")
+                                     .font(.subheadline)
+                                     .fontWeight(.semibold) +
+                                 Text(title)
+                                     .font(.subheadline)
+                             }
+                             
+                             if let author = entry.author, !author.isEmpty {
+                                 Text("Author: ")
+                                     .font(.subheadline)
+                                     .fontWeight(.semibold) +
+                                 Text(author)
+                                     .font(.subheadline)
+                             }
+                             
 //            ------------ title and author section ------------
-            if let title = entry.title, !title.isEmpty{
-                Text("Title: ")
-                    .font(.subheadline)
-                    .fontWeight(.semibold) +
-                Text(title)
-                    .font(.subheadline)
-            }
-            
-            if let author = entry.author, !author.isEmpty {
-                Text("Author: ")
-                    .font(.subheadline)
-                    .fontWeight(.semibold) +
-                Text(author)
-                    .font(.subheadline)
-            }
-            
-//            ------------ title and author section ------------
-            
-            HStack {
+                }
                 Spacer()
                 
-                Button(action: onEdit) {
-                    Label("", systemImage: "square.and.pencil")
+                HStack {
+                    Button(action: onEdit) {
+                        Label("", systemImage: "square.and.pencil")
+                    }
+                    .font(.subheadline)
+                    
+                    Button(role: .destructive, action: onDelete) {
+                        Label("", systemImage: "trash")
+                    }
+                    .font(.subheadline)
                 }
-                .font(.subheadline)
-                
-                Button(role: .destructive, action: onDelete) {
-                    Label("", systemImage: "trash")
-                }
-                .font(.subheadline)
-                
-
             }
         }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color(.secondarySystemBackground))
-        )
+        .frame(height: 110)
+        .padding(8)
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .contentShape(Rectangle())
+//        .padding(14)
+//        .background(
+//            RoundedRectangle(cornerRadius: 14)
+//                .fill(Color(.secondarySystemBackground))
+//        )
     }
 }

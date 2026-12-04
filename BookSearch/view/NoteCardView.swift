@@ -19,60 +19,58 @@ struct NoteCardView: View {
     
     
     var body: some View {
+        
         VStack(alignment: .leading, spacing: 8) {
             Text(formattedDate)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .padding(2)
             
             Text(note.text)
                 .font(.body)
                 .fontWeight(.semibold)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .mask(
-                    LinearGradient(
-                        stops: [
-                            .init(color: .black, location: 0.0),
-                            .init(color: .black, location: 0.65),
-                            .init(color: .black, location: 1.0)
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .frame(maxWidth: .infinity, alignment: .leading)
             
+            Spacer(minLength: 0)
             
-            if let title = note.title, !title.isEmpty{
-                Text("Title: ")
-                    .font(.subheadline)
-                    .fontWeight(.semibold) +
-                Text(title)
-                    .font(.subheadline)
-            }
-            
-            if let author = note.author, !author.isEmpty {
-                Text("Author: ")
-                    .font(.subheadline)
-                    .fontWeight(.semibold) +
-                Text(author)
-                    .font(.subheadline)
-            }
-            
-            HStack {
+            HStack(alignment: .bottom) {
+                VStack(alignment: .leading, spacing: 2) {
+                    if let title = note.title, !title.isEmpty{
+                        Text("Title: ")
+                            .font(.subheadline)
+                            .fontWeight(.semibold) +
+                        Text(title)
+                            .font(.subheadline)
+                    }
+                    
+                    if let author = note.author, !author.isEmpty {
+                        Text("Author: ")
+                            .font(.subheadline)
+                            .fontWeight(.semibold) +
+                        Text(author)
+                            .font(.subheadline)
+                    }
+                }
+                
                 Spacer()
                 
-                Button(action: onEdit) {
-                    Label("", systemImage: "square.and.pencil")
+                HStack {
+                    Button(action: onEdit) {
+                        Label("", systemImage: "square.and.pencil")
+                    }
+                    .font(.subheadline)
+                    
+                    Button(role: .destructive, action: onDelete) {
+                        Label("", systemImage: "trash")
+                    }
+                    .font(.subheadline)
                 }
-                .font(.subheadline)
-                
-                Button(role: .destructive, action: onDelete) {
-                    Label("", systemImage: "trash")
-                }
-                .font(.subheadline)
             }
         }
-        .padding()
-        .frame(height: 150)
+        .frame(height: 110)
+        .padding(8)
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .contentShape(Rectangle())

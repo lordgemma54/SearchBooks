@@ -29,20 +29,20 @@ class NoteViewModel : ObservableObject {
         }
     }
     
-    func loadNotes () -> [NoteEntry] {
+    func loadNotes () {
         isLoading = true
         defer { isLoading = false}
         
         guard let data = UserDefaults.standard.data(forKey: notesKey) else {
-            return []
+            return
         }
         
         do {
             let notes = try JSONDecoder().decode([NoteEntry].self, from: data)
-            return notes.sorted { $0.createdAt > $1.createdAt}
+            self.notes = notes.sorted { $0.createdAt > $1.createdAt}
         } catch {
             print("Failed to load notes: \(error)")
-            return []
+            self.notes = []
         }
     }
     

@@ -57,14 +57,26 @@ struct ShelfDetailView: View {
                 Text("User Rating: ").bold()
                 
                 Divider()
-                
-                Text("Quotes")
-                    .bold()
-                
-                Divider()
-                
-                Text("Notes")
-                    .bold()
+               
+                NavigationStack {
+                    VStack {
+                        Text("Quotes")
+                            .bold()
+                        NavigationLink("+") {
+                            ScanView()
+                        }
+                        
+                    }
+                    .padding()
+                    
+                    Divider()
+                    
+                    Text("Notes")
+                        .bold()
+                    NavigationLink("+") {
+                        NotesView()
+                    }
+                }
                 
             }
         }

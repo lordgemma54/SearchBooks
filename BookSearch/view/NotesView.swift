@@ -29,15 +29,15 @@ struct NotesView: View {
                     }
                 }
             }
-            //            .task {
-            //                notesVM.loadEntries()
-            //            }
+            .task {
+                notesVM.loadNotes()
+            }
         }
     }
     
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Enter or select a quote")
+            Text("Enter or select a note to edit")
                 .font(.title)
                 .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
@@ -92,7 +92,7 @@ struct NotesView: View {
     private var entriesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Divider()
-            Text("Saved Quotes")
+            Text("Saved Notes")
                 .font(.title)
                 .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
@@ -154,7 +154,7 @@ struct NotesView: View {
             .padding(.horizontal)
             
             if notesVM.notes.isEmpty {
-                Text("No saved quotes")
+                Text("No saved notes")
                     .frame(maxWidth: .infinity)
                     .foregroundStyle(.secondary)
                     .padding(18)
