@@ -48,33 +48,38 @@ struct ShelfDetailView: View {
                     let fmtRating = rating.formatted(.number.precision(.fractionLength(1)))
                     
                     if let rtgCount = userBook.ratingCount {
-                        Text("Rating: ").bold() + Text("\(fmtRating)/5 (\(rtgCount))")
+                        Text("Global Rating: ").bold() + Text("\(fmtRating)/5 (\(rtgCount))")
                     } else {
-                        Text("Rating: ").bold() + Text("\(fmtRating)/5")
+                        Text("Global Rating: ").bold() + Text("\(fmtRating)/5")
                     }
                 }
                 
-                Text("User Rating: ").bold()
+//                Text("User Rating: ").bold()
                 
                 Divider()
                
                 NavigationStack {
                     VStack {
-                        Text("Quotes")
-                            .bold()
-                        NavigationLink("+") {
-                            ScanView()
+                        HStack {
+                            Text("Quotes")
+                                .bold()
+                            Spacer()
+                            NavigationLink("Go to Quotes") {
+                                ScanView()
+                            }
                         }
                         
                     }
-                    .padding()
                     
                     Divider()
                     
-                    Text("Notes")
-                        .bold()
-                    NavigationLink("+") {
-                        NotesView()
+                    HStack {
+                        Text("Notes")
+                            .bold()
+                        Spacer()
+                        NavigationLink("Go to Notes") {
+                            NotesView()
+                        }
                     }
                 }
                 

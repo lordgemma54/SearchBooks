@@ -10,6 +10,7 @@ import SwiftUI
 struct ShelfView: View {
     
     @EnvironmentObject var shelf : ShelfViewModel
+    @EnvironmentObject var authvm : AuthViewModel
     
     let cols = [
         GridItem(.adaptive(minimum: 100), spacing: 12)
@@ -17,24 +18,29 @@ struct ShelfView: View {
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 12) {
-                HStack(spacing: 20){
-                    NavigationLink("Search") {
-                        BookListView()
+            VStack(spacing: 0) {
+                VStack(spacing: 12) {
+                    HStack(spacing: 20){
+                        NavigationLink("Search") {
+                            BookListView()
+                        }
+                        NavigationLink("Wishlist") {
+                            WishlistView()
+                        }
+                        NavigationLink("Quotes") {
+                            ScanView()
+                        }
+                        NavigationLink("Notes") {
+                            NotesView()
+                        }
                     }
-                    NavigationLink("Wishlist") {
-                        WishlistView()
-                    }
-                    NavigationLink("Notes") {
-                        NotesView()
-                    }
+                    .padding(.top, 8)
+                    
+                    Text("My Books")
+                        .font(.title2.bold())
+                    
+                    Divider()
                 }
-                .padding(.top, 8)
-                
-                Text("My Books")
-                    .font(.title2.bold())
-                
-                Divider()
                 
                 ScrollView {
                     LazyVGrid(columns: cols, spacing: 20) {
@@ -46,14 +52,28 @@ struct ShelfView: View {
                         }
                     }
                     .padding()
+                }
+                .clipped()
+                
+                VStack(spacing: 0) {
+                    Button("Log out") {
+                        authvm.logout()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .padding(.top, 4)
+                    .padding(.bottom, 4)
+                }
             }
+            .frame(maxWidth: .infinity)
+            .background(.background)
+               
             }
         }
         
                
             
     }
-}
+
 
 // The sections below required plenty of googling because the small thumbnail images that the user should see in the shelf view were simply not loading despite the code being 'logically' correct. Searching revealed a well known bug relating to the loading of images inside a LazyVGrid so I had to load the image separately and caches it.
 

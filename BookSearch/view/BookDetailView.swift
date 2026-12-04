@@ -13,7 +13,8 @@ struct BookDetailView: View {
     
     @EnvironmentObject private var wishlist : WishlistViewModel
     @EnvironmentObject private var myBooks : ShelfViewModel
-//    @EnvironmentObject private var shelf : BooksViewModel
+
+    @State private var showToast = false
     
     var body: some View {
         ScrollView {
@@ -57,6 +58,7 @@ struct BookDetailView: View {
 //  --------------------------- Add to MyBooks button ---------------------------
                     Button(action: {
                             myBooks.addMyBook(book: book)
+                        triggerToast()
                     }) {
 //                        Image(systemName: myBooks.isInBookshelf(book: myBooks.convertBook(book: book)) ? "plus" : "minus")
 //                            .padding(6)
@@ -105,10 +107,34 @@ struct BookDetailView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Book Details")
-            .navigationBarTitleDisplayMode(.inline)
+//            .navigationTitle("Book Details")
+//            .navigationBarTitleDisplayMode(.inline)
+        .overlay(alignment: .bottom) {
+            if showToast {
+                Label("Added to My Books", systemImage: "checkmark.circle.fill")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(.black.opacity(0.85), in: Capsule())
+                    .padding(.bottom, 24)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        }
+    private func triggerToast() {
+        withAnimation(.spring(duration: 0.3)) {
+            showToast = true
+        }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            withAnimation(.easeOut(duration: 0.3)) {
+                showToast = false
+            }
         }
     }
+    }
+
 
 //#Preview {
 //    BookDetailView()

@@ -61,7 +61,7 @@ struct ScanView: View {
     
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Enter or select a quote")
+            Text("Enter a quote")
                 .font(.title)
                 .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)

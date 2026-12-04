@@ -10,6 +10,7 @@ import SwiftUI
 struct NotesView: View {
     
     @StateObject private var notesVM = NoteViewModel()
+//    @StateObject private var authvm = AuthViewModel()
     
     var body: some View {
         Text("Notes")
@@ -37,7 +38,7 @@ struct NotesView: View {
     
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Enter or select a note to edit")
+            Text("Enter a note")
                 .font(.title)
                 .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
@@ -153,28 +154,44 @@ struct NotesView: View {
             .frame(maxWidth: .infinity)
             .padding(.horizontal)
             
-            if notesVM.notes.isEmpty {
-                Text("No saved notes")
-                    .frame(maxWidth: .infinity)
-                    .foregroundStyle(.secondary)
-                    .padding(18)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14)
-                            .fill(Color(.secondarySystemBackground)))
-            } else {
-                ForEach(notesVM.notes) {note in
-                    NoteCardView(note: note) {
-                        notesVM.deleteNote(note)
-                    } onEdit: {
-                        notesVM.editNote(note)
+            NavigationStack {
+                if notesVM.notes.isEmpty {
+                    Text("No saved notes")
+                        .frame(maxWidth: .infinity)
+                        .foregroundStyle(.secondary)
+                        .padding(18)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14)
+                                .fill(Color(.secondarySystemBackground)))
+                } else {
+                    ForEach(notesVM.notes) {note in
+                        NavigationLink {
+                            NoteDetailView(note: note)
+                        } label: {
+                            NoteCardView(note: note) {
+                                notesVM.deleteNote(note)
+                            } onEdit: {
+                                notesVM.editNote(note)
+                            }
+                            
+                        }
+                        }
                     }
                 }
+            .buttonStyle(.plain)
+            
+//            Spacer()
+//            Button("Log out") {
+//                authvm.logout()
+//            }
+//            .buttonStyle(.borderedProminent)
+//            .frame(maxWidth: .infinity)
+
             }
         }
         
     }
     
-}
 
 //#Preview {
 //    NotesView()

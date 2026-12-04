@@ -9,6 +9,8 @@ import SwiftUI
 
 struct QuoteCardView : View {
     
+    @State private var showDeleteAlert = false
+    
     let entry: QuoteEntry
     let onDelete: () -> Void
     let onEdit: () -> Void
@@ -60,14 +62,27 @@ struct QuoteCardView : View {
                 
                 HStack {
                     Button(action: onEdit) {
-                        Label("", systemImage: "square.and.pencil")
+                        Image(systemName: "square.and.pencil")
                     }
                     .font(.subheadline)
+
+                    Divider()
                     
-                    Button(role: .destructive, action: onDelete) {
-                        Label("", systemImage: "trash")
+                    Button(role: .destructive) {
+                        showDeleteAlert = true
+                    } label: {
+                        Image(systemName: "trash")
                     }
                     .font(.subheadline)
+                }
+                .alert("Delete Quote?",
+                       isPresented: $showDeleteAlert) {
+                    Button("Delete", role: .destructive) {
+                        onDelete()
+                    }
+                    Button("Cancel", role: .cancel) { }
+                } message: {
+                    Text("Are you sure you want to delete this quote?")
                 }
             }
         }
