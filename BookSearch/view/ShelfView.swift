@@ -25,6 +25,9 @@ struct ShelfView: View {
                     NavigationLink("Wishlist") {
                         WishlistView()
                     }
+                    NavigationLink("Notes") {
+                        NotesView()
+                    }
                 }
                 .padding(.top, 8)
                 

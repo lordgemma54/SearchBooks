@@ -45,7 +45,7 @@ struct ShelfDetailView: View {
 //                Text("Global Rating: ").bold() +
 //                    Text(userBook.rating?.formatted(.number.precision(.fractionLength(1))) ?? "Unrated")
                 if let rating = userBook.rating {
-                    let fmtRating = rating.formatted(.number.precision(.fractionLength(2)))
+                    let fmtRating = rating.formatted(.number.precision(.fractionLength(1)))
                     
                     if let rtgCount = userBook.ratingCount {
                         Text("Rating: ").bold() + Text("\(fmtRating)/5 (\(rtgCount))")
@@ -59,10 +59,12 @@ struct ShelfDetailView: View {
                 Divider()
                 
                 Text("Quotes")
+                    .bold()
                 
                 Divider()
                 
                 Text("Notes")
+                    .bold()
                 
             }
         }

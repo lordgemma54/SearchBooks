@@ -66,6 +66,7 @@ class ShelfViewModel : ObservableObject {
         let thumbnail = book.volumeInfo.imageLinks?.thumbnail?.replacingOccurrences(of: "http://", with: "https://")
         
         let myBook = UserBookModel (
+//            id = UUID(),
             title: book.volumeInfo.title ?? "Untitled",
             authors: book.volumeInfo.authors ?? [],
             rating: book.volumeInfo.averageRating,
