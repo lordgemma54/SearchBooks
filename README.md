@@ -12,7 +12,7 @@ An iOS reading companion designed to capture thoughts, save memorable quotes, an
 ### $\color{#0A84FF}{\mathsf{\textbf{Tech\ Stack}}}$
 * $\color{#2EC4B6}{\mathsf{\textbf{UI\ Framework:}}}$ SwiftUI 
 * $\color{#2EC4B6}{\mathsf{\textbf{Computer\ Vision\ /\ OCR:}}}$ Apple Vision 
-* $\color{#2EC4B6}{\mathsf{\textbf{Backend\ \&\ Auth:}}}$ Firebase (Authentication, Firestore/Database) 
+* $\color{#2EC4B6}{\mathsf{\textbf{Backend\ and\ Auth:}}}$ Firebase (Authentication, Firestore/Database) 
 * $\color{#2EC4B6}{\mathsf{\textbf{External\ APIs:}}}$ Google Books API 
 
 ### $\color{#0A84FF}{\mathsf{\textbf{Installation}}}$
