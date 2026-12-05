@@ -2,7 +2,7 @@
 An iOS reading companion designed to capture thoughts, save memorable quotes, and track your reading journey. 
 
 ### $\color{#0A84FF}{\mathsf{\textbf{Features}}}$
-* $\color{#2EC4B6}{\mathsf{\textbf{Notes\ &\ Quotes:}}}$ Jot down reflections as you read and save your favorite passages from each book. 
+* $\color{#2EC4B6}{\mathsf{\textbf{Notes\ and\ Quotes:}}}$ Jot down reflections as you read and save your favorite passages from each book. 
 * $\color{#2EC4B6}{\mathsf{\textbf{OCR\ Quote\ Extraction:}}}$ Scan a photo of a quote to extract quotes directly into the app using Apple's **Vision** framework. 
 * $\color{#2EC4B6}{\mathsf{\textbf{Book\ Search:}}}$ Discover titles and fetch book details easily with the **Google Books API**. 
 * $\color{#2EC4B6}{\mathsf{\textbf{Personal\ Shelf:}}}$ Track your reading history by building a personal bookshelf of completed books. 
