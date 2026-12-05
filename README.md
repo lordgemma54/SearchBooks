@@ -16,7 +16,7 @@ An iOS reading companion designed to capture thoughts, save memorable quotes, an
 * $\color{#2EC4B6}{\mathsf{\textbf{External\ APIs:}}}$ Google Books API 
 
 ### $\color{#0A84FF}{\mathsf{\textbf{Installation}}}$
-1. $\color{#2EC4B6}{\mathsf{\textbf{Clone\ this\ repository:}}}$ `git clone https://github.com` 
+1. $\color{#2EC4B6}{\mathsf{\textbf{Clone\ this\ repository:}}}$ `git clone https://github.com/lordgemma54/SearchBooks.git` 
 2. $\color{#2EC4B6}{\mathsf{\textbf{Rename\ file:}}}$ Rename the `Secrets-Sample.xcconfig` file to `Secrets.xcconfig` 
 3. $\color{#2EC4B6}{\mathsf{\textbf{API\ key:}}}$ Copy the API key provided privately into the file you renamed `Secrets.xcconfig`
 4. $\color{#2EC4B6}{\mathsf{\textbf{Build\ and\ Run:}}}$ Open the project in Xcode. Build, run, and explore!
