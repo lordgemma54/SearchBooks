@@ -9,13 +9,7 @@ import Foundation
 
 struct UserBookModel : Codable, Identifiable {
     var id = UUID()
-//    let volumeInfo : VolumeInfo
-//    let imageLinks : ImageLinks?
-    
-/*    Why do these need to be optionals if every book must have a title
-    and author at the minimum? How to handle this scenario
- */
-    
+    let googleBookId: String?
     let title : String
     let authors : [String]
     let rating : Double?

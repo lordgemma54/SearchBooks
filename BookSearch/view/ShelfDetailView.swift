@@ -71,9 +71,12 @@ struct ShelfDetailView: View {
                 Divider()
                 
                 Text("Categories: ").bold() + Text(userBook.categories?.joined(separator: ", ") ?? "Unknown")
-                
+
+
+//                -------- Feature to add --------
 //                Text("Global Rating: ").bold() +
 //                    Text(userBook.rating?.formatted(.number.precision(.fractionLength(1))) ?? "Unrated")
+
                 if let rating = userBook.rating {
                     let fmtRating = rating.formatted(.number.precision(.fractionLength(1)))
                     

@@ -22,6 +22,9 @@ class ShelfViewModel : ObservableObject {
     
     
     func addMyBook(book: BookModel) {
+        let duplicateBook = myBooks.contains { $0.googleBookId == book.id}
+        guard !duplicateBook else { return }
+        
         let myBook = convertBook(book: book)
         myBooks.append(myBook)
         saveMyBooks()
@@ -73,7 +76,7 @@ class ShelfViewModel : ObservableObject {
         let thumbnail = book.volumeInfo.imageLinks?.thumbnail?.replacingOccurrences(of: "http://", with: "https://")
         
         let myBook = UserBookModel (
-//            id = UUID(),
+            googleBookId: book.id,
             title: book.volumeInfo.title ?? "Untitled",
             authors: book.volumeInfo.authors ?? [],
             rating: book.volumeInfo.averageRating,
