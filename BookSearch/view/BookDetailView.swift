@@ -122,6 +122,7 @@ struct BookDetailView: View {
             }
         }
         }
+    
     private func triggerToast() {
         withAnimation(.spring(duration: 0.3)) {
             showToast = true

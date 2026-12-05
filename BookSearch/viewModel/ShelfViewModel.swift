@@ -12,6 +12,7 @@ class ShelfViewModel : ObservableObject {
 
     @Published var myBooks : [UserBookModel] = []
     @Published var booksLoading : Bool = false
+    
     private let shelfKey = "myBook_entries"
     var bookAdded : Bool = false
     
@@ -34,6 +35,12 @@ class ShelfViewModel : ObservableObject {
         } catch {
             print("Unable to save My Books")
         }
+    }
+    
+    
+    func deleteMyBook(book: UserBookModel) {
+        myBooks.removeAll{ $0.id == book.id}
+        saveMyBooks()
     }
     
     

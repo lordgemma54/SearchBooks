@@ -9,9 +9,15 @@ import SwiftUI
 
 struct ShelfDetailView: View {
     
-    var userBook : UserBookModel
-    @EnvironmentObject private var shelf : ShelfViewModel
+    @Environment(\.dismiss) private var dismiss
     
+    @EnvironmentObject private var shelf : ShelfViewModel
+    @State private var showToast = false
+    @State private var showDeleteAlert = false
+    
+    var userBook : UserBookModel
+//    let onDelete: () -> Void
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
@@ -33,10 +39,34 @@ struct ShelfDetailView: View {
                 Text(userBook.title)
                     .font(.title2)
                     .bold()
-                
-                Text(userBook.authors.joined(separator: ", "))
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
+                HStack {
+                    
+                    Text(userBook.authors.joined(separator: ", "))
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
+                    
+                    Spacer()
+                    
+                    Button(action: {
+                        showDeleteAlert = true
+//                        triggerToast()
+                    }) {
+                        Image(systemName: "minus")
+                            .padding(6)
+                            .foregroundStyle(.blue)
+                    }
+                    .font(.subheadline)
+                }
+                .alert("Delete My Book?",
+                       isPresented: $showDeleteAlert) {
+                    Button("Delete", role: .destructive) {
+                        shelf.deleteMyBook(book: userBook)
+                        dismiss()
+                    }
+                    Button("Cancel", role: .cancel) { }
+                } message: {
+                    Text("Are you sure you want to delete this book?")
+                }
                 
                 Divider()
                 
@@ -87,6 +117,19 @@ struct ShelfDetailView: View {
         }
         .padding()
     }
+    
+    
+//    private func triggerToast() {
+//        withAnimation(.spring(duration: 0.3)) {
+//            showToast = true
+//        }
+//        
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+//            withAnimation(.easeOut(duration: 0.3)) {
+//                showToast = false
+//            }
+//        }
+//    }
 }
 
 //#Preview {
