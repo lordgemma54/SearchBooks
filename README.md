@@ -7,12 +7,12 @@ An iOS reading companion designed to capture thoughts, save memorable quotes, an
 * $\color{#2EC4B6}{\mathsf{\textbf{Book\ Search:}}}$ Discover titles and fetch book details easily with the **Google Books API**. 
 * $\color{#2EC4B6}{\mathsf{\textbf{Personal\ Shelf:}}}$ Track your reading history by building a personal bookshelf of completed books. 
 * $\color{#2EC4B6}{\mathsf{\textbf{Reading\ Wishlist:}}}$ Keep a curated list of what to read next, with single-tap additions straight from search results. 
-* $\color{#2EC4B6}{\mathsf{\textbf{Cloud\ Sync\ &\ Auth:}}}$ Secure account creation and authentication powered by **Firebase Authentication**.
+* $\color{#2EC4B6}{\mathsf{\textbf{Cloud\ Sync\ and\ Auth:}}}$ Secure account creation and authentication powered by **Firebase Authentication**.
   
 ### $\color{#0A84FF}{\mathsf{\textbf{Tech\ Stack}}}$
 * $\color{#2EC4B6}{\mathsf{\textbf{UI\ Framework:}}}$ SwiftUI 
 * $\color{#2EC4B6}{\mathsf{\textbf{Computer\ Vision\ /\ OCR:}}}$ Apple Vision 
-* $\color{#2EC4B6}{\mathsf{\textbf{Backend\ &\ Auth:}}}$ Firebase (Authentication, Firestore/Database) 
+* $\color{#2EC4B6}{\mathsf{\textbf{Backend\ \&\ Auth:}}}$ Firebase (Authentication, Firestore/Database) 
 * $\color{#2EC4B6}{\mathsf{\textbf{External\ APIs:}}}$ Google Books API 
 
 ### $\color{#0A84FF}{\mathsf{\textbf{Installation}}}$
