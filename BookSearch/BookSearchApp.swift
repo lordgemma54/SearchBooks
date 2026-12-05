@@ -21,9 +21,9 @@ import FirebaseAuth
  
  Features to add -
     * launch screen
-    * bookshelf home page
-    * notes page?
-    * wishlist
+    * bookshelf home page /////
+    * notes page /////
+    * wishlist /////
     * firebase connectivity?
  
  FIXES:

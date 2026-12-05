@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct NoteCardView: View {
+    @State private var showDeleteAlert = false
+
     
     let note: NoteEntry
     let onDelete: () -> Void
@@ -58,14 +60,27 @@ struct NoteCardView: View {
                 
                 HStack {
                     Button(action: onEdit) {
-                        Label("", systemImage: "square.and.pencil")
+                        Image(systemName: "square.and.pencil")
                     }
                     .font(.subheadline)
                     
-                    Button(role: .destructive, action: onDelete) {
-                        Label("", systemImage: "trash")
+                    Divider()
+                    
+                    Button(role: .destructive) {
+                        showDeleteAlert = true
+                    } label: {
+                        Image(systemName: "trash")
                     }
                     .font(.subheadline)
+                }
+                .alert("Delete Note?",
+                       isPresented: $showDeleteAlert) {
+                    Button("Delete", role: .destructive) {
+                        onDelete()
+                    }
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text("Are you sure you want to delete this note?")
                 }
             }
         }
