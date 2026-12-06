@@ -8,13 +8,18 @@
 import SwiftUI
 import Foundation
 import Combine
+import FirebaseAuth
 
 class WishlistViewModel : ObservableObject {
     
     @Published var wishlistedBooks : [BookModel] = []
     @Published var isLoading : Bool = false
     
-    private let wishlistKey = "wishlist_entries"
+//    private let wishlistKey = "wishlist_entries"
+    private var wishlistKey : String? {
+        guard let uid = Auth.auth().currentUser?.uid else { return nil}
+        return "\(uid)_wishlist"
+    }
 
     init() {
         loadWishlist()
@@ -31,9 +36,11 @@ class WishlistViewModel : ObservableObject {
     
     
     func saveWishlist () {
+        guard let key = wishlistKey else { return }
+        
         do {
             let data = try JSONEncoder().encode(wishlistedBooks)
-            UserDefaults.standard.set(data, forKey: wishlistKey)
+            UserDefaults.standard.set(data, forKey: key)
         } catch {
             print("Unable to save Wishlist")
         }
@@ -44,7 +51,8 @@ class WishlistViewModel : ObservableObject {
         isLoading = true
         defer { isLoading = false }
         
-        guard let data = UserDefaults.standard.data(forKey: wishlistKey) else {
+        guard let key = wishlistKey, let data = UserDefaults.standard.data(forKey: key) else
+        {
             wishlistedBooks = []
             return
         }

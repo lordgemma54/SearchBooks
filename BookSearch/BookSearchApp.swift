@@ -56,18 +56,32 @@ struct BookSearchApp: App {
     
     var body: some Scene {
         WindowGroup {
-            if authvm.isLoggedIn {
-                ShelfView()
-                    .environmentObject(books)
-                    .environmentObject(authvm)
-                    .environmentObject(wishlist)
-                    .environmentObject(shelf)
-                    .environmentObject(notes)
-            } else {
-                LoginView()
-                    .environmentObject(authvm)
+            Group {
+                if authvm.isLoggedIn {
+                    ShelfView()
+                        .environmentObject(books)
+                        .environmentObject(authvm)
+                        .environmentObject(wishlist)
+                        .environmentObject(shelf)
+                        .environmentObject(notes)
+                } else {
+                    LoginView()
+                        .environmentObject(authvm)
+                }
+            }
+            .onChange(of: authvm.currentUserId) {_, _ in
+                    reloadAllUserData()
+            }
+            .onAppear {
+                reloadAllUserData()
             }
             
         }
+    }
+    
+    private func reloadAllUserData() {
+        shelf.loadMyBooks()
+        wishlist.loadWishlist()
+        notes.loadNotes()
     }
 }

@@ -7,13 +7,19 @@
 
 import Foundation
 import Combine
+import FirebaseAuth
 
 class ShelfViewModel : ObservableObject {
 
     @Published var myBooks : [UserBookModel] = []
     @Published var booksLoading : Bool = false
     
-    private let shelfKey = "myBook_entries"
+//    private let shelfKey = "myBook_entries"
+    private var shelfKey: String? {
+        guard let uid = Auth.auth().currentUser?.uid else {return nil }
+        return "\(uid)_myBooks"
+    }
+    
     var bookAdded : Bool = false
     
     init() {
@@ -32,9 +38,11 @@ class ShelfViewModel : ObservableObject {
     
     
     func saveMyBooks () {
+        guard let key = shelfKey else { return }
+                
         do {
             let data = try JSONEncoder().encode(myBooks)
-            UserDefaults.standard.set(data, forKey: shelfKey)
+            UserDefaults.standard.set(data, forKey: key)
         } catch {
             print("Unable to save My Books")
         }
@@ -51,10 +59,11 @@ class ShelfViewModel : ObservableObject {
         booksLoading = true
         defer { booksLoading = false}
         
-        guard let data = UserDefaults.standard.data(forKey: shelfKey) else {
+        guard let key = shelfKey, let data = UserDefaults.standard.data(forKey: key) else {
             myBooks = []
             return
         }
+       
         
         do {
             let loadedBooks = try JSONDecoder().decode([UserBookModel].self, from: data)

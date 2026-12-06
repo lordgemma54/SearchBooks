@@ -31,6 +31,10 @@ final class QuoteViewModel : ObservableObject {
     private let storage = QuoteStorage()
     private let textReader = TextRecognitionService()
  
+    init() {
+        loadEntries()
+    }
+
     func loadEntries() {
         isLoading = true
         entries = storage.loadEntries()

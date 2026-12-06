@@ -17,14 +17,18 @@ class AuthViewModel : ObservableObject {
     
     @Published var isLoggedIn : Bool = false
     @Published var errMsg : String = ""
+    @Published var currentUserId : String? = nil
     
 //    checks if firebase already has a cached session on the device
     init() {
-        self.isLoggedIn = Auth.auth().currentUser != nil
+        let user = Auth.auth().currentUser
+        self.currentUserId = user?.uid
+        self.isLoggedIn = user != nil
     }
     
     func createUser (email: String, password: String, confPassword: String) {
-        errMsg = ""
+        
+       
       
         guard !email.isEmpty, !password.isEmpty else {
             errMsg = "Please enter an email and password"
@@ -41,7 +45,10 @@ class AuthViewModel : ObservableObject {
                 self?.errMsg = error.localizedDescription
                 return
             }
-            self?.isLoggedIn = true
+            DispatchQueue.main.async {
+                self?.currentUserId = authResult?.user.uid
+                self?.isLoggedIn = true
+            }
         }
     }
     
@@ -52,7 +59,10 @@ class AuthViewModel : ObservableObject {
                 self?.errMsg = error.localizedDescription
                 return
             }
-            self?.isLoggedIn = true
+            DispatchQueue.main.async {
+                self?.currentUserId = authResult?.user.uid
+                self?.isLoggedIn = true
+            }
         }
     }
     

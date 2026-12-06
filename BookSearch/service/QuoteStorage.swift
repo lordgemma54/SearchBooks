@@ -6,14 +6,22 @@
 //
 
 import Foundation
+import FirebaseAuth
 
 final class QuoteStorage {
-    private let entriesKey = "quote_entries"
+//    private let entriesKey = "quote_entries"
+    private var entriesKey : String? {
+        guard let uid = Auth.auth().currentUser?.uid else { return nil }
+        return "\(uid)_quotes"
+    }
+    
     
     func saveEntries(_ entries: [QuoteEntry]) {
+        guard let key = entriesKey else { return }
+        
         do {
             let data = try JSONEncoder().encode(entries)
-            UserDefaults.standard.set(data, forKey: entriesKey)
+            UserDefaults.standard.set(data, forKey: key)
         } catch {
             print("Could not save quote")
         }
@@ -21,7 +29,7 @@ final class QuoteStorage {
     
     
     func loadEntries() -> [QuoteEntry] {
-        guard let data = UserDefaults.standard.data(forKey: entriesKey) else {
+        guard let key = entriesKey, let data = UserDefaults.standard.data(forKey: key) else {
             return []
         }
         

@@ -7,9 +7,15 @@
 
 import Foundation
 import Combine
+import FirebaseAuth
+
 
 class NoteViewModel : ObservableObject {
-    private let notesKey = "note_entries"
+//    private let notesKey = "note_entries"
+    private var notesKey : String? {
+        guard let uid = Auth.auth().currentUser?.uid else {return nil}
+        return "\(uid)_notes"
+    }
     
     @Published var notes : [NoteEntry] = []
     @Published var draftText : String = ""
@@ -21,9 +27,11 @@ class NoteViewModel : ObservableObject {
     @Published var isAscending: Bool = false
     
     func saveNotes(_ notes: [NoteEntry]) {
+        guard let key = notesKey else { return }
+        
         do {
             let data = try JSONEncoder().encode(notes)
-            UserDefaults.standard.set(data, forKey: notesKey)
+            UserDefaults.standard.set(data, forKey: key)
         } catch {
             print("Could not save note")
         }
@@ -33,9 +41,7 @@ class NoteViewModel : ObservableObject {
         isLoading = true
         defer { isLoading = false}
         
-        guard let data = UserDefaults.standard.data(forKey: notesKey) else {
-            return
-        }
+        guard let key = notesKey, let data = UserDefaults.standard.data(forKey: key) else { return }
         
         do {
             let notes = try JSONDecoder().decode([NoteEntry].self, from: data)
