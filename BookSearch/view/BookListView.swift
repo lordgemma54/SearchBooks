@@ -38,11 +38,7 @@ struct BookListView: View {
                 }
                 .disabled(searchTerm.trimmingCharacters(in: .whitespaces).isEmpty)
                 .buttonStyle(.borderedProminent)
-                
-//                Divider()
-//                NavigationLink("Scan Quotes") {
-//                    ScanView()
-//                }
+
             }
             .padding()
 
@@ -83,11 +79,7 @@ struct BookListView: View {
                 }
             
             Spacer()
-//            Button("Log out") {
-//                authvm.logout()
-//            }
-//            .buttonStyle(.borderedProminent)
-//            .frame(maxWidth: .infinity)
+
 
         }
         .navigationTitle("Book Search")

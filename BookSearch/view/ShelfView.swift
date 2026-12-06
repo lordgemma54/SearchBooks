@@ -75,7 +75,7 @@ struct ShelfView: View {
     }
 
 
-// The sections below required plenty of googling because the small thumbnail images that the user should see in the shelf view were simply not loading despite the code being 'logically' correct. Searching revealed a well known bug relating to the loading of images inside a LazyVGrid so I had to load the image separately and caches it.
+// The sections below required plenty of googling because the small thumbnail images that the user should see in the shelf view were simply not loading despite the code being 'logically' correct. Searching revealed a well known bug relating to the loading of images inside a LazyVGrid so I had to load the image separately and cache it.
 
 struct BookshelfThumbnail : View {
     let imageUrl : String?

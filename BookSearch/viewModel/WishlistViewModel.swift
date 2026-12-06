@@ -15,7 +15,6 @@ class WishlistViewModel : ObservableObject {
     @Published var wishlistedBooks : [BookModel] = []
     @Published var isLoading : Bool = false
     
-//    private let wishlistKey = "wishlist_entries"
     private var wishlistKey : String? {
         guard let uid = Auth.auth().currentUser?.uid else { return nil}
         return "\(uid)_wishlist"
@@ -62,7 +61,6 @@ class WishlistViewModel : ObservableObject {
             wishlistedBooks = loadedWishlist
             print("Wishlist loaded successfully: ", wishlistedBooks)
             return
-//                .sorted { $0.title > $1.title}
         } catch {
             print("Failed to load entries: \(error)")
             wishlistedBooks = []

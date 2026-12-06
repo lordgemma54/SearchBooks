@@ -11,7 +11,6 @@ import FirebaseAuth
 
 
 class NoteViewModel : ObservableObject {
-//    private let notesKey = "note_entries"
     private var notesKey : String? {
         guard let uid = Auth.auth().currentUser?.uid else {return nil}
         return "\(uid)_notes"

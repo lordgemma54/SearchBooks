@@ -57,6 +57,7 @@ struct QuoteCardView : View {
                              }
                              
 //            ------------ title and author section ------------
+                    
                 }
                 Spacer()
                 
@@ -91,10 +92,6 @@ struct QuoteCardView : View {
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .contentShape(Rectangle())
-//        .padding(14)
-//        .background(
-//            RoundedRectangle(cornerRadius: 14)
-//                .fill(Color(.secondarySystemBackground))
-//        )
+
     }
 }

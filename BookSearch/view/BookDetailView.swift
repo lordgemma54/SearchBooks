@@ -68,7 +68,6 @@ struct BookDetailView: View {
                             .foregroundStyle(.blue)
                         }
                     
-//                    add confirmation that book was added to shelf
 //  --------------------------- Add to MyBooks button ---------------------------
                         
                 }
@@ -107,8 +106,7 @@ struct BookDetailView: View {
                 }
                 .padding()
             }
-//            .navigationTitle("Book Details")
-//            .navigationBarTitleDisplayMode(.inline)
+
         .overlay(alignment: .bottom) {
             if showToast {
                 Label("Added to My Books", systemImage: "checkmark.circle.fill")

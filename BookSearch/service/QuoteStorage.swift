@@ -9,7 +9,6 @@ import Foundation
 import FirebaseAuth
 
 final class QuoteStorage {
-//    private let entriesKey = "quote_entries"
     private var entriesKey : String? {
         guard let uid = Auth.auth().currentUser?.uid else { return nil }
         return "\(uid)_quotes"

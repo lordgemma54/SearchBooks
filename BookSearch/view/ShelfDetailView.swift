@@ -16,7 +16,6 @@ struct ShelfDetailView: View {
     @State private var showDeleteAlert = false
     
     var userBook : UserBookModel
-//    let onDelete: () -> Void
 
     var body: some View {
         ScrollView {
@@ -49,7 +48,6 @@ struct ShelfDetailView: View {
                     
                     Button(action: {
                         showDeleteAlert = true
-//                        triggerToast()
                     }) {
                         Image(systemName: "minus")
                             .padding(6)
@@ -87,7 +85,6 @@ struct ShelfDetailView: View {
                     }
                 }
                 
-//                Text("User Rating: ").bold()
                 
                 Divider()
                
@@ -121,18 +118,6 @@ struct ShelfDetailView: View {
         .padding()
     }
     
-    
-//    private func triggerToast() {
-//        withAnimation(.spring(duration: 0.3)) {
-//            showToast = true
-//        }
-//        
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-//            withAnimation(.easeOut(duration: 0.3)) {
-//                showToast = false
-//            }
-//        }
-//    }
 }
 
 //#Preview {

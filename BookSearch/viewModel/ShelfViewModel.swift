@@ -14,7 +14,6 @@ class ShelfViewModel : ObservableObject {
     @Published var myBooks : [UserBookModel] = []
     @Published var booksLoading : Bool = false
     
-//    private let shelfKey = "myBook_entries"
     private var shelfKey: String? {
         guard let uid = Auth.auth().currentUser?.uid else {return nil }
         return "\(uid)_myBooks"

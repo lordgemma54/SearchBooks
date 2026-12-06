@@ -10,7 +10,6 @@ import SwiftUI
 struct NotesView: View {
     
     @StateObject private var notesVM = NoteViewModel()
-//    @StateObject private var authvm = AuthViewModel()
     
     var body: some View {
         Text("Notes")
@@ -103,7 +102,6 @@ struct NotesView: View {
             HStack() {
                 Text("Sort by")
                     .fontWeight(.semibold)
-//                Divider()
                 
                 Button {
                     withAnimation {
@@ -179,13 +177,7 @@ struct NotesView: View {
                     }
                 }
             .buttonStyle(.plain)
-            
-//            Spacer()
-//            Button("Log out") {
-//                authvm.logout()
-//            }
-//            .buttonStyle(.borderedProminent)
-//            .frame(maxWidth: .infinity)
+
 
             }
         }

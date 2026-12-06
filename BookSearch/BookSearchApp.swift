@@ -18,20 +18,7 @@ import FirebaseAuth
     5- Notes should also belong to each book - should it have its own dedicated, centralized page where you can store uncategorized notes
     6- wishlist with barcode scanner?
     7- userBook must be different than a standard book object
- 
- Features to add -
-    * launch screen
-    * bookshelf home page /////
-    * notes page /////
-    * wishlist /////
-    * firebase connectivity?
- 
- FIXES:
- Edit can permanently delete a quote if the user leaves without saving. Delete also happens immediately without confirmation or an undo option. 
  */
-
-
-
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,

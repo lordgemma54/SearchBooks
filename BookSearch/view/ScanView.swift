@@ -153,7 +153,6 @@ struct ScanView: View {
             HStack() {
                 Text("Sort by")
                     .fontWeight(.semibold)
-//                Divider()
                 
                 Button {
                     withAnimation {
@@ -239,8 +238,6 @@ struct ScanView: View {
     }
 }
 
-
-//private var
 
 #Preview {
     ScanView()

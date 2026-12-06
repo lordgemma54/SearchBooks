@@ -42,9 +42,6 @@ struct WishlistView: View {
                 .padding()
             }
         }
-//        .onAppear {
-//            wishlist.loadWishlist()
-//        }
     }
 }
 
